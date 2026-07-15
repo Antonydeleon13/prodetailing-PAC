@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Cliente Frecuente - Pro Detailing Premium Auto Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pd_black: '#000000',
+                        pd_white: '#FFFFFF',
+                        pd_gold: '#D4AF37',  
+                        pd_gold_hover: '#AA882C',
+                        pd_gray: '#1C1C1E'    
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .elite-bg-mesh {
+            background-image: 
+                linear-gradient(rgba(28, 28, 30, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(28, 28, 30, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .elite-gold-glow {
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .elite-gold-glow:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+        }
+    </style>
+</head>
+<body class="bg-pd_black text-pd_white font-sans antialiased relative overflow-x-hidden elite-bg-mesh min-h-screen flex flex-col justify-between">
+
+    <header class="w-full bg-pd_black/95 border-b border-white/5 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="logo.png" alt="Pro Detailing Logo" class="w-10 h-10 object-contain">
+                <div>
+                    <span class="text-md font-bold tracking-widest text-pd_white uppercase block">PRO DETAILING</span>
+                    <span class="text-[10px] block text-gray-400 font-light tracking-wide uppercase">Portal de Clientes</span>
+                </div>
+            </div>
+            <a href="index.html" class="text-xs uppercase tracking-wider text-gray-400 hover:text-pd_gold transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left-long"></i> Volver al Inicio
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-12 md:py-20">
+        <div class="w-full max-w-3xl bg-pd_gray p-8 md:p-12 rounded-3xl border border-white/5 shadow-2xl backdrop-blur-md relative">
+            <div class="text-center mb-10">
+                <div class="w-14 h-14 bg-pd_black rounded-full border border-pd_gold/30 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-star text-pd_gold text-lg"></i>
+                </div>
+                <span class="text-pd_gold uppercase tracking-widest text-[10px] font-bold block mb-1">Acceso Preferencial</span>
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight uppercase text-white">Reserva Cliente Frecuente</h1>
+                <div class="w-12 h-[2px] bg-pd_gold mx-auto mt-4"></div>
+            </div>
+
+            <form id="frequentBookingForm" class="space-y-6">
+                <!-- 1. Información del Propietario -->
+                <div>
+                    <h3 class="text-xs uppercase tracking-wider text-pd_gold font-bold mb-4 border-b border-white/5 pb-2">1. Información del Propietario</h3>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Nombre</label>
+                            <input type="text" id="clientName" required placeholder="Ej. Carlos" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Apellido</label>
+                            <input type="text" id="clientLastName" required placeholder="Ej. Mendoza" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Número de Teléfono</label>
+                            <input type="tel" id="clientPhone" required placeholder="Ej. 5470 6439" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Correo Electrónico</label>
+                            <input type="email" id="clientEmail" required placeholder="Ej. carlos@correo.com" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Especificaciones del Vehículo -->
+                <div class="pt-2">
+                    <h3 class="text-xs uppercase tracking-wider text-pd_gold font-bold mb-4 border-b border-white/5 pb-2">2. Especificaciones del Vehículo</h3>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Marca</label>
+                            <input type="text" id="carMake" required placeholder="Ej. Porsche / Toyota" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Modelo</label>
+                            <input type="text" id="carModel" required placeholder="Ej. 911 GT3" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Año</label>
+                            <input type="number" id="carYear" required min="1900" max="2027" placeholder="Ej. 2026" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                        <div>
+                            <!-- Campo de Placa añadido para diferenciar vehículos del mismo cliente -->
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Placas / Matrícula</label>
+                            <input type="text" id="carPlate" required placeholder="Ej. P-123ABC" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Detalles del Servicio -->
+                <div class="pt-2">
+                    <h3 class="text-xs uppercase tracking-wider text-pd_gold font-bold mb-4 border-b border-white/5 pb-2">3. Detalles del Servicio</h3>
+                    <div class="grid md:grid-cols-3 gap-5">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Servicio a Solicitar</label>
+                            <select id="clientService" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                                <option value="Limpieza de Interiores Premium">Limpieza de Interiores Premium</option>
+                                <option value="PPF Full Body">Paint Protection Film (PPF Full Body)</option>
+                                <option value="PPF Track Package">Protección de Frente (PPF Track Package)</option>
+                                <option value="Tratamiento Cerámico High-End">Tratamiento Cerámico High-End</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Fecha Sugerida</label>
+                            <input type="date" id="clientDate" required class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Hora Sugerida</label>
+                            <select id="clientTime" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                                <option value="08:00 AM">08:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" class="w-full bg-pd_gold hover:bg-pd_gold_hover text-black uppercase font-bold tracking-widest py-4 rounded-lg transition duration-300 shadow-xl text-xs elite-gold-glow">
+                        Confirmar y Agendar Turno Previo
+                    </button>
+                </div>
+            </form>
+
+            <div id="successNotification" class="hidden text-center text-pd_gold mt-6 font-semibold tracking-wider uppercase text-xs p-4 bg-pd_black rounded-xl border border-pd_gold/20 animate-pulse"></div>
+        </div>
+    </main>
+
+   <footer class="w-full bg-pd_black py-8 border-t border-white/5 text-center text-[11px] text-gray-600">
+    <p>
+        &copy; 2026 Pro Detailing Guatemala. Todos los derechos reservados. 
+        <span class="block sm:inline sm:ml-2 text-gray-500/80 tracking-wide">
+            Empowered by <span class="text-pd_gold/80 font-semibold font-mono hover:text-pd_gold transition duration-300">Antony de León</span>
+        </span>
+    </p>
+</footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCOasyIyNAIqK0Ho7abAFmfNk5C8ItxRQ0",
+            authDomain: "pro-detailing-pac.firebaseapp.com",
+            projectId: "pro-detailing-pac",
+            storageBucket: "pro-detailing-pac.firebasestorage.app",
+            messagingSenderId: "420595572385",
+            appId: "1:420595572385:web:708f6881aa7908719e9ae0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        async function handleFrequentBooking(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('clientEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('clientPhone').value;
+            const firstName = document.getElementById('clientName').value;
+            const lastName = document.getElementById('clientLastName').value;
+            const make = document.getElementById('carMake').value;
+            const carModel = document.getElementById('carModel').value;
+            const year = document.getElementById('carYear').value;
+            const plate = document.getElementById('carPlate').value.trim().toUpperCase(); // Obtener valor de placa
+            const fullName = `${firstName} ${lastName}`;
+
+            let clientId = "";
+
+            try {
+                // Buscamos al cliente utilizando el correo electrónico
+                const qClients = query(collection(db, "clients"), where("email", "==", email));
+                const querySnap = await getDocs(qClients);
+
+                if (!querySnap.empty) {
+                    clientId = querySnap.docs[0].data().id;
+                } else {
+                    // Generar un nuevo ID incremental en caso de no existir
+                    const allClientsSnap = await getDocs(collection(db, "clients"));
+                    const nextNum = allClientsSnap.size + 1001;
+                    clientId = `PD-${nextNum}`;
+
+                    // Guardamos la información base del nuevo cliente incluyendo el email
+                    await addDoc(collection(db, "clients"), {
+                        id: clientId,
+                        name: fullName,
+                        phone: phone,
+                        email: email
+                    });
+                }
+
+                // Guardar la nueva cita en Cloud Firestore indexando placa, email y id de cliente
+                await addDoc(collection(db, "bookings"), {
+                    clientId: clientId,
+                    name: fullName,
+                    phone: phone,
+                    email: email,
+                    car: `${make} ${carModel} (${year})`,
+                    plate: plate, // Guardado de placa para control de historial multivehículo
+                    service: document.getElementById('clientService').value,
+                    date: document.getElementById('clientDate').value,
+                    time: document.getElementById('clientTime').value,
+                    status: 'Pendiente',
+                    timestamp: Date.now()
+                });
+
+                const notification = document.getElementById('successNotification');
+                if (notification) {
+                    notification.innerHTML = `¡Reserva Procesada! Tu ID de Cliente VIP es: <span class="text-white font-mono font-bold">${clientId}</span>.`;
+                    notification.classList.remove('hidden');
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 4000);
+                }
+            } catch(error) {
+                console.error("Error cargando a Firebase: ", error);
+            }
+        }
+
+        document.getElementById('frequentBookingForm').onsubmit = handleFrequentBooking;
+    </script>
+</body>
+</html>

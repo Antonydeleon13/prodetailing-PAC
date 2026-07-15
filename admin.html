@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Detailing | Executive Dark Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand_bg: '#050505',
+                        brand_surface: '#121214',
+                        brand_surface_alt: '#1A1A1E',
+                        brand_gold: '#D4AF37',
+                        brand_gold_hover: '#F3E5AB',
+                        brand_text: '#F5F5F7',
+                        brand_muted: '#8E8E93',
+                        brand_border: '#242427',
+                        brand_green: '#30D158',
+                        brand_red: '#FF453A',
+                        brand_blue: '#0A84FF'
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Personalización de barra de scroll en modo oscuro */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #242427; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3A3A3C; }
+
+        /* Animación de pulso rojo para alertas de nuevos mensajes */
+        @keyframes pulse-red-alert {
+            0%, 100% {
+                box-shadow: 0 0 0 0px rgba(255, 69, 58, 0.7);
+                border-color: rgba(255, 69, 58, 1);
+            }
+            50% {
+                box-shadow: 0 0 12px 4px rgba(255, 69, 58, 0.4);
+                border-color: rgba(255, 69, 58, 0.8);
+            }
+        }
+        .animate-pulse-red {
+            animation: pulse-red-alert 1.5s infinite ease-in-out;
+            border-width: 2px !important;
+        }
+    </style>
+</head>
+<body class="bg-brand_bg text-brand_text font-sans antialiased min-h-screen flex flex-col relative pb-16">
+
+    <header class="bg-brand_bg border-b border-brand_border py-10 px-8 relative flex flex-col items-center justify-center">
+        <div class="absolute left-8 top-1/2 -translate-y-1/2 hidden md:flex items-center text-[10px] tracking-[0.2em] text-brand_muted uppercase font-bold">
+            <span class="w-2 h-2 bg-brand_green rounded-full mr-2.5 shadow-[0_0_8px_#30D158]"></span> En Línea
+        </div>
+
+        <div class="flex flex-col items-center text-center space-y-4">
+            <div class="relative group">
+                <div class="absolute -inset-1.5 bg-brand_gold/20 rounded-full blur-xl group-hover:bg-brand_gold/35 transition duration-500"></div>
+                <img src="logo.png" alt="Pro Detailing Logo" class="relative w-34 h-24 object-contain">
+            </div>
+            <div>
+                <p class="text-[10px] tracking-[0.45em] text-brand_gold font-bold uppercase mt-1">Centro de Operaciones Premium</p>
+            </div>
+        </div>
+    </header>
+
+    <div id="completionModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-brand_surface border border-brand_border rounded-3xl p-8 w-full max-w-md space-y-6">
+            <div class="text-center">
+                <i class="fa-solid fa-circle-check text-brand_gold text-3xl mb-2"></i>
+                <h3 class="text-lg font-bold uppercase tracking-wider text-white">Finalizar Servicio</h3>
+                <p class="text-xs text-brand_muted mt-1">Registre el momento exacto de entrega del vehículo.</p>
+            </div>
+            <input type="hidden" id="modalBookingId">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-brand_muted mb-1.5 font-bold">Fecha de Entrega</label>
+                    <input type="date" id="modalDeliveryDate" class="w-full bg-brand_bg border border-brand_border rounded-xl px-4 py-3 text-xs text-brand_text focus:outline-none focus:border-brand_gold transition">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-brand_muted mb-1.5 font-bold">Hora de Entrega</label>
+                    <input type="time" id="modalDeliveryTime" class="w-full bg-brand_bg border border-brand_border rounded-xl px-4 py-3 text-xs text-brand_text focus:outline-none focus:border-brand_gold transition">
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="closeCompletionModal()" class="flex-1 bg-white/5 hover:bg-white/10 text-brand_muted border border-white/10 font-bold text-[10px] tracking-widest uppercase py-3.5 rounded-xl transition">Cancelar</button>
+                <button onclick="submitServiceCompletion()" class="flex-1 bg-brand_gold hover:bg-brand_gold_hover text-brand_bg font-black text-[10px] tracking-widest uppercase py-3.5 rounded-xl transition shadow-[0_0_15px_rgba(212,175,55,0.2)]">Entregar Vehículo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full max-w-[1600px] mx-auto px-6 md:px-8 mt-6">
+        <div class="flex space-x-1 bg-brand_surface p-1.5 rounded-2xl border border-brand_border w-fit">
+            <button onclick="switchTab('active-services')" id="tabBtnActive" class="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 bg-brand_gold text-brand_bg shadow-[0_0_15px_rgba(212,175,55,0.25)]">
+                <i class="fa-solid fa-gauge mr-2"></i>Servicios Activos
+            </button>
+            <button onclick="switchTab('history')" id="tabBtnHistory" class="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 text-brand_muted hover:text-brand_text">
+                <i class="fa-solid fa-clock-rotate-left mr-2"></i>Historial
+            </button>
+        </div>
+    </div>
+
+    <main class="flex-1 w-full max-w-[1600px] mx-auto p-6 md:p-8 grid grid-cols-1 gap-8">
+        
+        <section class="w-full flex flex-col space-y-6">
+            
+            <div id="tabActiveServices" class="space-y-6">
+                <div class="flex justify-between items-end pb-2">
+                    <div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.25em] text-brand_muted">Servicios Activos</h2>
+                        <p class="text-xl font-bold text-brand_text mt-0.5">Control de Flujo de Vehículos</p>
+                    </div>
+                </div>
+                <div id="bookingsContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 overflow-y-auto max-h-[700px] pr-2"></div>
+            </div>
+
+            <div id="tabHistory" class="hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+                    <div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.25em] text-brand_muted">Historial por Vehículo</h2>
+                        <p class="text-xl font-bold text-brand_text mt-0.5">Expedientes de Servicios Finalizados</p>
+                    </div>
+                    <div class="relative w-full sm:w-80">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand_muted text-xs"></i>
+                        <input type="text" id="historySearchInput" oninput="filterHistory()" placeholder="Buscar placa, nombre, correo o carro..." 
+                               class="w-full bg-brand_surface border border-brand_border rounded-full pl-10 pr-5 py-2.5 text-xs text-brand_text placeholder-brand_muted focus:outline-none focus:border-brand_gold focus:bg-brand_bg transition-all">
+                    </div>
+                </div>
+                <div id="historyContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6 overflow-y-auto max-h-[700px] pr-2"></div>
+            </div>
+
+        </section>
+    </main>
+
+    <button onclick="toggleChatWindow()" id="chatFloatingBubble" class="fixed bottom-6 right-6 w-14 h-14 bg-brand_gold text-brand_bg rounded-full flex items-center justify-center shadow-[0_4px_25px_rgba(212,175,55,0.4)] hover:scale-110 transition-all duration-300 z-40 group border border-brand_gold_hover/20">
+        <i class="fa-solid fa-comments text-xl transition-transform group-hover:rotate-6"></i>
+        <span id="globalChatNotificationBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-brand_red rounded-full border-2 border-brand_bg animate-pulse"></span>
+    </button>
+
+    <div id="chatFloatingWindow" class="hidden fixed bottom-24 right-6 w-[450px] max-w-[calc(100vw-2rem)] h-[550px] bg-brand_surface border border-brand_border rounded-3xl flex overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.8)] z-40">
+        <div id="chatSessionsList" class="w-16 bg-brand_bg border-r border-brand_border flex flex-col items-center py-4 space-y-4 overflow-y-auto shrink-0"></div>
+        <div class="flex-1 flex flex-col bg-brand_surface">
+            <div class="px-5 py-3.5 bg-brand_surface border-b border-brand_border flex justify-between items-center shrink-0">
+                <div class="flex flex-col truncate max-w-[80%]">
+                    <span id="activeChatHeader" class="text-[11px] font-black tracking-widest text-brand_text uppercase truncate">Ningún Chat</span>
+                    <span class="text-[8px] font-bold text-brand_muted tracking-wider uppercase mt-0.5 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-brand_green rounded-full animate-ping"></span>Soporte Live
+                    </span>
+                </div>
+                <button onclick="toggleChatWindow()" class="text-brand_muted hover:text-brand_red transition p-1 text-sm">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+            </div>
+            <div id="adminChatBody" class="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs flex flex-col bg-gradient-to-b from-brand_surface to-brand_bg/20"></div>
+            <div class="p-3 bg-brand_surface_alt border-t border-brand_border flex items-center gap-2 shrink-0">
+                <input type="text" id="adminChatInput" placeholder="Escribe tu respuesta..."
+                       class="flex-1 bg-brand_surface border border-brand_border rounded-full px-4 py-2.5 text-xs text-brand_text placeholder-brand_muted focus:outline-none focus:border-brand_gold focus:bg-brand_bg transition-all">
+                <button id="sendAdminChatBtn" class="bg-brand_gold hover:bg-brand_gold_hover text-brand_bg p-2.5 rounded-full h-9 w-9 flex items-center justify-center transition-all shadow-[0_0_10px_rgba(212,175,55,0.2)]">
+                    <i class="fa-solid fa-arrow-up text-brand_bg text-xs font-bold"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, doc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+        import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCOasyIyNAIqK0Ho7abAFmfNk5C8ItxRQ0",
+            authDomain: "pro-detailing-pac.firebaseapp.com",
+            projectId: "pro-detailing-pac",
+            storageBucket: "pro-detailing-pac.firebasestorage.app",
+            messagingSenderId: "420595572385",
+            appId: "1:420595572385:web:708f6881aa7908719e9ae0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const rtdb = getDatabase(app);
+
+        let selectedClientId = null;
+        let allChatsCache = {};
+        let activeBookings = [];
+        let historicalBookings = [];
+        
+        let readMessagesCount = JSON.parse(localStorage.getItem('pro_detailing_read_counts')) || {};
+
+        window.toggleChatWindow = function() {
+            const chatWin = document.getElementById('chatFloatingWindow');
+            chatWin.classList.toggle('hidden');
+            if (!chatWin.classList.contains('hidden') && selectedClientId && allChatsCache[selectedClientId]) {
+                readMessagesCount[selectedClientId] = allChatsCache[selectedClientId].length;
+                localStorage.setItem('pro_detailing_read_counts', JSON.stringify(readMessagesCount));
+                renderChatSessions();
+                updateGlobalNotificationBadge();
+            }
+        };
+
+        window.switchTab = function(tab) {
+            const btnActive = document.getElementById('tabBtnActive');
+            const btnHistory = document.getElementById('tabBtnHistory');
+            const secActive = document.getElementById('tabActiveServices');
+            const secHistory = document.getElementById('tabHistory');
+
+            if (tab === 'active-services') {
+                btnActive.className = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 bg-brand_gold text-brand_bg shadow-[0_0_15px_rgba(212,175,55,0.25)]";
+                btnHistory.className = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 text-brand_muted hover:text-brand_text";
+                secActive.classList.remove('hidden');
+                secHistory.classList.add('hidden');
+            } else {
+                btnHistory.className = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 bg-brand_gold text-brand_bg shadow-[0_0_15px_rgba(212,175,55,0.25)]";
+                btnActive.className = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 text-brand_muted hover:text-brand_text";
+                secActive.classList.add('hidden');
+                secHistory.classList.remove('hidden');
+            }
+        };
+
+        window.openCompletionModal = function(id) {
+            document.getElementById('modalBookingId').value = id;
+            const now = new Date();
+            document.getElementById('modalDeliveryDate').value = now.toISOString().split('T')[0];
+            document.getElementById('modalDeliveryTime').value = now.toTimeString().split(' ')[0].substring(0, 5);
+            document.getElementById('completionModal').classList.remove('hidden');
+        };
+
+        window.closeCompletionModal = function() {
+            document.getElementById('completionModal').classList.add('hidden');
+        };
+
+        window.submitServiceCompletion = async function() {
+            const id = document.getElementById('modalBookingId').value;
+            const deliveryDate = document.getElementById('modalDeliveryDate').value;
+            const deliveryTime = document.getElementById('modalDeliveryTime').value;
+
+            if(!deliveryDate || !deliveryTime) {
+                alert("Por favor, ingrese una fecha y hora de entrega válidas.");
+                return;
+            }
+
+            try {
+                await updateDoc(doc(db, "bookings", id), {
+                    status: 'Entregado',
+                    deliveryDate: deliveryDate,
+                    deliveryTime: deliveryTime,
+                    finishedTimestamp: Date.now()
+                });
+                closeCompletionModal();
+            } catch (error) {
+                console.error("Error al finalizar el servicio: ", error);
+            }
+        };
+
+        window.selectChatSession = function(id) {
+            selectedClientId = id;
+            if (allChatsCache[id]) {
+                readMessagesCount[id] = allChatsCache[id].length;
+                localStorage.setItem('pro_detailing_read_counts', JSON.stringify(readMessagesCount));
+            }
+            if (id.includes('-')) {
+                const parts = id.split('-');
+                document.getElementById('activeChatHeader').innerText = `${parts[0]} (ID: ${parts[1]})`;
+            } else {
+                document.getElementById('activeChatHeader').innerText = id;
+            }
+            renderChatMessages();
+            renderChatSessions();
+            updateGlobalNotificationBadge();
+        };
+
+        const bookingsQ = query(collection(db, "bookings"), orderBy("timestamp", "desc"));
+        onSnapshot(bookingsQ, (snapshot) => {
+            activeBookings = [];
+            historicalBookings = [];
+
+            snapshot.forEach((docSnap) => {
+                const book = docSnap.data();
+                const docId = docSnap.id;
+                const record = { id: docId, ...book };
+
+                if (book.status === 'Entregado') {
+                    historicalBookings.push(record);
+                } else {
+                    activeBookings.push(record);
+                }
+            });
+
+            renderActiveBookings();
+            renderHistoryBookings(historicalBookings);
+        });
+
+        function renderActiveBookings() {
+            const container = document.getElementById('bookingsContainer');
+            if (!container) return;
+
+            if (activeBookings.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-[#121214] border border-dashed border-[#242427] rounded-3xl p-12 text-center text-brand_muted my-auto">
+                        <i class="fa-solid fa-calendar-plus text-3xl mb-4 text-brand_gold/30"></i>
+                        <p class="text-[10px] font-black tracking-widest uppercase">No hay servicios programados</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            activeBookings.forEach((book) => {
+                const card = document.createElement('div');
+                let statusBadge = '';
+                let actionButtons = '';
+
+                if (book.status === 'Confirmado') {
+                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_gold/10 text-brand_gold border border-brand_gold/20">Confirmado</span>`;
+                    actionButtons = `
+                        <button data-id="${book.id}" data-status="Ingresado" class="status-btn w-full bg-brand_blue/20 hover:bg-brand_blue text-brand_blue hover:text-white border border-brand_blue/30 hover:border-transparent font-black text-[10px] tracking-[0.2em] uppercase py-3 rounded-xl transition-all duration-300">
+                            <i class="fa-solid fa-arrow-login-to-app mr-1.5"></i> Registrar Ingreso
+                        </button>
+                    `;
+                } else if (book.status === 'Ingresado') {
+                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_blue/10 text-brand_blue border border-brand_blue/20">En Taller</span>`;
+                    actionButtons = `
+                        <button onclick="openCompletionModal('${book.id}')" class="w-full bg-brand_gold hover:bg-brand_gold_hover text-brand_bg font-black text-[10px] tracking-[0.2em] uppercase py-3 rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.15)]">
+                            <i class="fa-solid fa-flag-checkered mr-1.5"></i> Finalizar Servicio
+                        </button>
+                    `;
+                } else if (book.status === 'Cancelado') {
+                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-[#FF453A]/10 text-[#FF453A] border border-[#FF453A]/20">Declinado</span>`;
+                    actionButtons = `
+                        <button data-id="${book.id}" data-status="Pendiente" class="status-btn w-full border border-white/[0.06] hover:border-brand_gold/30 hover:bg-brand_gold/10 text-brand_muted hover:text-brand_gold font-bold text-[10px] tracking-[0.2em] uppercase py-3 rounded-xl transition-all duration-300">Reabrir Evaluación</button>
+                    `;
+                } else {
+                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_text/5 text-brand_muted border border-white/5">Pendiente</span>`;
+                    actionButtons = `
+                        <button data-id="${book.id}" data-status="Confirmado" class="status-btn flex-1 bg-brand_gold/10 hover:bg-brand_gold text-brand_gold hover:text-brand_bg border border-brand_gold/30 hover:border-transparent font-black text-[10px] tracking-[0.2em] uppercase py-3 rounded-xl transition-all duration-300">Aprobar</button>
+                        <button data-id="${book.id}" data-status="Cancelado" class="status-btn border border-white/[0.06] hover:border-brand_red/30 hover:bg-brand_red/10 text-brand_muted hover:text-brand_red font-bold text-[10px] tracking-[0.2em] uppercase px-4 py-3 rounded-xl transition-all duration-300">Rechazar</button>
+                    `;
+                }
+
+                const displayId = book.clientId || "NUEVO";
+                const displayEmail = book.email || "No registrado";
+                const displayPlate = book.plate || "S/P"; 
+
+                card.className = "relative bg-gradient-to-b from-[#16161a] to-[#0d0d0f] border border-white/[0.04] hover:border-brand_gold/30 rounded-3xl p-6 flex flex-col justify-between space-y-5 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] group overflow-hidden";
+                card.innerHTML = `
+                    <div class="absolute -right-20 -top-20 w-40 h-40 bg-brand_gold/5 rounded-full blur-3xl group-hover:bg-brand_gold/10 transition-all duration-500"></div>
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="space-y-0.5 truncate max-w-[65%]">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-[8px] uppercase tracking-[0.2em] text-brand_gold font-black bg-brand_gold/10 px-1.5 py-0.5 rounded shrink-0">${displayId}</span>
+                                    <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold truncate">${displayEmail}</span>
+                                </div>
+                                <h4 class="text-brand_text font-black text-base tracking-wide uppercase mt-1 flex items-center truncate">
+                                    <i class="fa-regular fa-user text-xs mr-2 text-brand_gold/80 shrink-0"></i>
+                                    <span class="truncate">${book.name}</span>
+                                </h4>
+                            </div>
+                            <div class="text-right space-y-0.5 shrink-0">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Contacto</span>
+                                <span class="text-brand_muted font-mono text-xs font-bold block bg-brand_bg/40 px-2.5 py-0.5 rounded border border-brand_border/40">${book.phone}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/[0.03] flex justify-between items-center gap-2">
+                            <div class="space-y-0.5 max-w-[60%]">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Especificaciones</span>
+                                <h5 class="font-black text-sm text-brand_text tracking-tight uppercase group-hover:text-brand_gold transition-colors duration-300 flex items-center truncate">
+                                    <i class="fa-solid fa-car text-xs mr-2 text-brand_gold shrink-0"></i>
+                                    <span class="truncate">${book.car}</span>
+                                </h5>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block mb-1">Placas</span>
+                                <span class="font-mono text-xs font-black tracking-wider text-brand_text bg-white/5 border border-white/10 rounded px-2 py-1 uppercase shadow-inner">
+                                    ${displayPlate}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <div class="inline-flex items-center space-x-2 bg-brand_gold/[0.06] border border-brand_gold/20 px-3 py-1 rounded-md w-full sm:w-auto">
+                                <span class="w-1.5 h-1.5 bg-brand_gold rounded-full shadow-[0_0_6px_#D4AF37] shrink-0"></span>
+                                <span class="text-[9px] text-brand_gold font-black tracking-widest uppercase truncate">${book.service}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/[0.03] flex justify-between items-center">
+                            <div class="space-y-1">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Ingreso Programado</span>
+                                <div class="flex items-center space-x-2 text-brand_text/90 font-mono text-xs font-bold">
+                                    <i class="fa-regular fa-calendar text-brand_gold/70"></i><span>${book.date}</span>
+                                    <span class="text-brand_border">|</span>
+                                    <i class="fa-regular fa-clock text-brand_gold/70"></i><span>${book.time}</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end space-y-1">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Validación</span>
+                                ${statusBadge}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-1 relative z-10">
+                        ${actionButtons}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.querySelectorAll('.status-btn').forEach(btn => {
+                btn.onclick = async (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    const newStatus = e.currentTarget.getAttribute('data-status');
+                    await updateDoc(doc(db, "bookings", id), { status: newStatus });
+                };
+            });
+        }
+
+        // RENDERIZAR HISTORIAL DE TRABAJOS FINALIZADOS (Agrupados inteligentemente por placa de vehículo)
+        function renderHistoryBookings(items) {
+            const container = document.getElementById('historyContainer');
+            if(!container) return;
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-[#121214] border border-dashed border-[#242427] rounded-3xl p-12 text-center text-brand_muted my-auto">
+                        <i class="fa-solid fa-clock-rotate-left text-3xl mb-4 text-brand_gold/30"></i>
+                        <p class="text-[10px] font-black tracking-widest uppercase">No se encontraron registros de historial</p>
+                    </div>`;
+                return;
+            }
+
+            // Agrupar los servicios en un objeto usando la placa como clave única
+            const groupedByPlate = {};
+            items.forEach((book) => {
+                const plate = (book.plate || "S/P").trim().toUpperCase();
+                if (!groupedByPlate[plate]) {
+                    groupedByPlate[plate] = {
+                        plate: plate,
+                        car: book.car,
+                        clientId: book.clientId || "NUEVO",
+                        name: book.name,
+                        email: book.email || "No registrado",
+                        phone: book.phone,
+                        servicesList: []
+                    };
+                }
+                groupedByPlate[plate].servicesList.push({
+                    service: book.service,
+                    entryDate: book.date,
+                    deliveryDate: book.deliveryDate,
+                    deliveryTime: book.deliveryTime,
+                    finishedTimestamp: book.finishedTimestamp || 0
+                });
+            });
+
+            // Convertir el objeto a un arreglo y ordenar las visitas de cada auto cronológicamente (más recientes arriba)
+            const groupedArray = Object.values(groupedByPlate);
+            groupedArray.forEach(group => {
+                group.servicesList.sort((a, b) => b.finishedTimestamp - a.finishedTimestamp);
+            });
+
+            container.innerHTML = '';
+            groupedArray.forEach((group) => {
+                const card = document.createElement('div');
+                card.className = "bg-gradient-to-b from-[#16161a] to-[#0d0d0f] border border-white/[0.03] hover:border-brand_gold/20 rounded-3xl p-6 flex flex-col justify-between space-y-6 relative overflow-hidden transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)]";
+                
+                // Generar los HTML de cada visita para la línea de tiempo cronológica
+                let visitsHTML = '';
+                group.servicesList.forEach((visit, index) => {
+                    visitsHTML += `
+                        <div class="relative pl-6 pb-4 last:pb-0">
+                            ${index !== group.servicesList.length - 1 ? '<div class="absolute left-[7px] top-4 bottom-0 w-[1px] bg-brand_border"></div>' : ''}
+                            
+                            <div class="absolute left-1 top-1.5 w-2.5 h-2.5 rounded-full bg-brand_green border-2 border-brand_bg"></div>
+                            
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[10px] text-brand_text font-bold tracking-wide uppercase truncate max-w-[70%]">${visit.service}</span>
+                                    <span class="text-[8px] font-black tracking-widest text-brand_green uppercase bg-brand_green/10 px-2 py-0.5 rounded">Completado</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-[9px] font-mono text-brand_muted">
+                                    <div>
+                                        <span class="block text-[7px] text-brand_muted/50 uppercase tracking-widest font-bold">Ingreso</span>
+                                        <i class="fa-regular fa-calendar-plus text-[8px] mr-1"></i>${visit.entryDate}
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-[7px] text-brand_muted/50 uppercase tracking-widest font-bold">Entregado</span>
+                                        <i class="fa-regular fa-calendar-check text-[8px] mr-1 text-brand_green"></i>${visit.deliveryDate} | ${visit.deliveryTime}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="space-y-0.5 truncate max-w-[65%]">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-[8px] uppercase tracking-[0.2em] text-brand_gold font-black bg-brand_gold/10 px-1.5 py-0.5 rounded shrink-0">${group.clientId}</span>
+                                    <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold truncate">${group.email}</span>
+                                </div>
+                                <h4 class="text-brand_text font-black text-base tracking-wide uppercase mt-1 flex items-center truncate">
+                                    <i class="fa-regular fa-user text-xs mr-2 text-brand_gold/80 shrink-0"></i>
+                                    <span class="truncate">${group.name}</span>
+                                </h4>
+                            </div>
+                            <div class="text-right space-y-0.5 shrink-0">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Contacto</span>
+                                <span class="text-brand_muted font-mono text-xs block font-bold">${group.phone}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3.5 border-t border-white/[0.03] flex justify-between items-center gap-2">
+                            <div class="space-y-0.5 max-w-[65%]">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Especificaciones</span>
+                                <h5 class="font-bold text-sm text-brand_text tracking-tight uppercase flex items-center truncate">
+                                    <i class="fa-solid fa-car text-xs mr-2 text-brand_gold shrink-0"></i>
+                                    <span class="truncate">${group.car}</span>
+                                </h5>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block mb-1">Placas</span>
+                                <span class="font-mono text-xs font-black tracking-wider text-brand_text bg-white/5 border border-white/10 rounded px-2.5 py-1 uppercase shadow-inner">
+                                    ${group.plate}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/[0.03]">
+                            <span class="text-[8px] uppercase tracking-[0.2em] text-brand_gold font-black block mb-3.5"><i class="fa-solid fa-folder-open mr-1"></i> Expediente Histórico (${group.servicesList.length})</span>
+                            <div class="space-y-4">
+                                ${visitsHTML}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // CONTROLADOR DE BÚSQUEDA MULTIPARAMÉTRICA
+        window.filterHistory = function() {
+            const queryText = document.getElementById('historySearchInput').value.toLowerCase().trim();
+            if(!queryText) {
+                renderHistoryBookings(historicalBookings);
+                return;
+            }
+            const filtered = historicalBookings.filter(book => {
+                return (book.name || '').toLowerCase().includes(queryText) || 
+                       (book.email || '').toLowerCase().includes(queryText) || 
+                       (book.car || '').toLowerCase().includes(queryText) || 
+                       (book.plate || '').toLowerCase().includes(queryText);
+            });
+            renderHistoryBookings(filtered);
+        };
+
+        const chatsRef = ref(rtdb, 'pro_detailing_chats');
+        onValue(chatsRef, (snapshot) => {
+            const data = snapshot.val();
+            allChatsCache = {};
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    const msg = data[key];
+                    const cId = msg.clientSessionId || "Fijo";
+                    if (!allChatsCache[cId]) allChatsCache[cId] = [];
+                    allChatsCache[cId].push(msg);
+                });
+            }
+
+            const chatWin = document.getElementById('chatFloatingWindow');
+            if (selectedClientId && allChatsCache[selectedClientId] && !chatWin.classList.contains('hidden')) {
+                readMessagesCount[selectedClientId] = allChatsCache[selectedClientId].length;
+                localStorage.setItem('pro_detailing_read_counts', JSON.stringify(readMessagesCount));
+            }
+
+            renderChatSessions();
+            updateGlobalNotificationBadge();
+            if (selectedClientId) renderChatMessages();
+        });
+
+        function updateGlobalNotificationBadge() {
+            const badge = document.getElementById('globalChatNotificationBadge');
+            let hasUnread = false;
+
+            Object.keys(allChatsCache).forEach(id => {
+                const totalMessages = allChatsCache[id].length;
+                const readMessages = readMessagesCount[id] || 0;
+                if (totalMessages > readMessages && selectedClientId !== id) {
+                    hasUnread = true;
+                }
+            });
+
+            if (hasUnread) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderChatSessions() {
+            const listContainer = document.getElementById('chatSessionsList');
+            if (!listContainer) return;
+            listContainer.innerHTML = '';
+
+            Object.keys(allChatsCache).forEach(id => {
+                const btn = document.createElement('button');
+                const isActive = selectedClientId === id;
+                
+                const totalMessages = allChatsCache[id].length;
+                const readMessages = readMessagesCount[id] || 0;
+                const hasNewMessages = totalMessages > readMessages && !isActive;
+
+                const borderStyle = hasNewMessages 
+                    ? 'border-brand_red animate-pulse-red' 
+                    : isActive 
+                        ? 'bg-brand_gold text-brand_bg shadow-[0_0_12px_rgba(212,175,55,0.4)] scale-105 border-transparent' 
+                        : 'bg-brand_surface border-brand_border text-brand_muted hover:bg-brand_surface_alt';
+
+                btn.className = `w-10 h-10 rounded-full flex flex-col items-center justify-center border text-[9px] font-black uppercase tracking-tighter transition-all duration-300 relative shrink-0 ${borderStyle}`;
+                
+                const displayName = id.includes('-') ? id.split('-')[0] : id;
+                const shortId = displayName.substring(0, 3);
+                
+                btn.innerHTML = `
+                    <span class="${isActive ? 'text-brand_bg' : 'text-brand_text'}">${shortId}</span>
+                    ${isActive ? '<span class="absolute top-0 right-0 w-2 h-2 bg-brand_green rounded-full border border-brand_bg"></span>' : ''}
+                    ${hasNewMessages ? '<span class="absolute top-0 right-0 w-2 h-2 bg-brand_red rounded-full border border-brand_bg animate-ping"></span>' : ''}
+                `;
+                
+                btn.onclick = () => window.selectChatSession(id);
+                listContainer.appendChild(btn);
+            });
+        }
+
+        function renderChatMessages() {
+            const chatBody = document.getElementById('adminChatBody');
+            if (!chatBody) return;
+            chatBody.innerHTML = '';
+
+            const currentMessages = allChatsCache[selectedClientId] || [];
+            currentMessages.forEach(msg => {
+                const div = document.createElement('div');
+                if (msg.sender === 'client') {
+                    div.className = "bg-brand_surface_alt border border-brand_border p-3 rounded-2xl rounded-tl-none max-w-[85%] self-start text-brand_text shadow-sm leading-relaxed";
+                    const cleanName = selectedClientId.includes('-') ? selectedClientId.split('-')[0] : "Cliente";
+                    div.innerHTML = `<span class="block text-[7px] font-black tracking-widest text-brand_gold uppercase mb-0.5">${cleanName}</span>${msg.text}`;
+                } else {
+                    div.className = "bg-brand_bg border-l-2 border-brand_gold p-3 rounded-2xl rounded-tr-none max-w-[85%] self-end shadow-sm font-semibold text-brand_text leading-relaxed";
+                    div.innerHTML = msg.text;
+                }
+                chatBody.appendChild(div);
+            });
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function sendAdminMessage() {
+            const input = document.getElementById('adminChatInput');
+            if (!input || !selectedClientId) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const newMsgRef = push(ref(rtdb, 'pro_detailing_chats'));
+            set(newMsgRef, {
+                sender: 'admin',
+                text: text,
+                clientSessionId: selectedClientId,
+                timestamp: new Date().toLocaleTimeString()
+            });
+            input.value = '';
+        }
+
+        document.getElementById('sendAdminChatBtn').onclick = sendAdminMessage;
+        document.getElementById('adminChatInput').onkeypress = (e) => { if(e.key === 'Enter') sendAdminMessage(); };
+    </script>
+</body>
+</html>

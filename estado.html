@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Servicio - Pro Detailing Premium Auto Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pd_black: '#000000',
+                        pd_white: '#FFFFFF',
+                        pd_gold: '#D4AF37',  
+                        pd_gold_hover: '#AA882C',
+                        pd_gray: '#1C1C1E',
+                        pd_green: '#30D158',
+                        pd_blue: '#0A84FF'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .elite-bg-mesh {
+            background-image: 
+                linear-gradient(rgba(28, 28, 30, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(28, 28, 30, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .elite-gold-glow {
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .elite-gold-glow:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+        }
+    </style>
+</head>
+<body class="bg-pd_black text-pd_white font-sans antialiased relative overflow-x-hidden elite-bg-mesh min-h-screen flex flex-col justify-between">
+
+    <header class="w-full bg-pd_black/95 border-b border-white/5 backdrop-blur-md sticky top-0 z-50 py-6">
+        <div class="max-w-5xl mx-auto px-6 relative flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <div class="hidden md:block w-32"></div>
+
+            <div class="flex flex-col items-center text-center">
+                <img src="logo.png" alt="Pro Detailing Logo" class="w-24 h-24 object-contain mb-2 drop-shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <span class="text-[10px] block text-gray-400 font-bold tracking-[0.25em] uppercase">Consulta de Estado</span>
+            </div>
+
+            <div class="md:w-32 flex justify-center md:justify-end">
+                <a href="index.html" class="text-xs uppercase tracking-wider text-gray-400 hover:text-pd_gold transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left-long"></i> Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-12 md:py-20">
+        <div class="w-full max-w-2xl bg-pd_gray p-8 md:p-12 rounded-3xl border border-white/5 shadow-2xl backdrop-blur-md relative">
+            
+            <div id="searchView">
+                <div class="text-center mb-10">
+                    <div class="w-14 h-14 bg-pd_black rounded-full border border-pd_gold/30 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-magnifying-glass text-pd_gold text-lg"></i>
+                    </div>
+                    <span class="text-pd_gold uppercase tracking-widest text-[10px] font-bold block mb-1">Rastreo de Vehículo</span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight uppercase text-white">Estado de su Servicio</h1>
+                    <div class="w-12 h-[2px] bg-pd_gold mx-auto mt-4"></div>
+                    <p class="text-xs text-gray-400 mt-4 max-w-sm mx-auto font-light">
+                        Ingrese sus credenciales registradas para visualizar el estatus actual de su vehículo en nuestro taller.
+                    </p>
+                </div>
+
+                <form id="trackingForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Correo Electrónico</label>
+                            <input type="email" id="searchEmail" required placeholder="Ej. carlos@correo.com" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Placas / Matrícula</label>
+                            <input type="text" id="searchPlate" required placeholder="Ej. P-123ABC" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition uppercase">
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-pd_gold hover:bg-pd_gold_hover text-black uppercase font-bold tracking-widest py-4 rounded-lg transition duration-300 shadow-xl text-xs elite-gold-glow">
+                            Consultar Estatus
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="errorMessage" class="hidden text-center text-red-500 text-xs mt-4 font-semibold tracking-wider uppercase">
+                    ❌ No se encontró ningún servicio activo o finalizado con esos datos.
+                </div>
+            </div>
+
+            <div id="statusResultView" class="hidden space-y-8 animate-fade-in">
+                <button onclick="showSearchView()" class="text-xs uppercase tracking-widest text-gray-400 hover:text-pd_gold transition flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-chevron-left text-[10px]"></i> Consultar otra placa
+                </button>
+
+                <div class="bg-pd_black/50 border border-white/5 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <span id="resClientId" class="text-[9px] uppercase tracking-widest text-pd_gold font-black bg-pd_gold/10 px-2 py-0.5 rounded">ID</span>
+                        <h2 id="resCarName" class="text-xl font-bold uppercase tracking-tight text-white mt-2">Porsche 911 GT3</h2>
+                        <p id="resServiceName" class="text-xs text-gray-400 mt-1 font-light">Paint Protection Film</p>
+                    </div>
+                    <div class="text-left md:text-right">
+                        <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold block">Placas</span>
+                        <span id="resPlate" class="inline-block font-mono text-sm font-black text-white bg-white/5 border border-white/10 px-3 py-1.5 rounded uppercase mt-1">P-000XXX</span>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 space-y-8 before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-white/10">
+                    
+                    <div class="relative flex flex-col items-start gap-1" id="step1">
+                        <div class="absolute -left-8 w-7 h-7 rounded-full bg-pd_black border border-white/20 flex items-center justify-center" id="circle1">
+                            <i class="fa-regular fa-calendar-check text-xs text-gray-500" id="icon1"></i>
+                        </div>
+                        <h4 class="text-xs uppercase tracking-wider font-bold text-gray-400" id="title1">1. Diagnóstico y Evaluación</h4>
+                        <p class="text-xs text-gray-500 font-light" id="desc1">Su solicitud de servicio ha sido recibida y evaluada en la plataforma.</p>
+                    </div>
+
+                    <div class="relative flex flex-col items-start gap-1" id="step2">
+                        <div class="absolute -left-8 w-7 h-7 rounded-full bg-pd_black border border-white/20 flex items-center justify-center" id="circle2">
+                            <i class="fa-solid fa-screwdriver-wrench text-xs text-gray-500" id="icon2"></i>
+                        </div>
+                        <h4 class="text-xs uppercase tracking-wider font-bold text-gray-400" id="title2">2. En Proceso de Detallado</h4>
+                        <p class="text-xs text-gray-500 font-light" id="desc2">El vehículo ingresa físicamente a nuestra cabina segura para la aplicación del tratamiento.</p>
+                    </div>
+
+                    <div class="relative flex flex-col items-start gap-1" id="step3">
+                        <div class="absolute -left-8 w-7 h-7 rounded-full bg-pd_black border border-white/20 flex items-center justify-center" id="circle3">
+                            <i class="fa-solid fa-flag-checkered text-xs text-gray-500" id="icon3"></i>
+                        </div>
+                        <h4 class="text-xs uppercase tracking-wider font-bold text-gray-400" id="title3">3. Servicio Finalizado e Historial</h4>
+                        <p class="text-xs text-gray-500 font-light" id="desc3">El vehículo ha sido entregado exitosamente, guardando registro en su bitácora VIP.</p>
+                    </div>
+
+                </div>
+
+                <div id="deliveryBox" class="hidden bg-pd_green/5 border border-pd_green/20 rounded-2xl p-6 text-center space-y-2">
+                    <i class="fa-solid fa-circle-check text-pd_green text-2xl animate-bounce"></i>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-white">¡Vehículo Entregado con Éxito!</h3>
+                    <p class="text-xs text-gray-400">Su servicio finalizó y el auto se retiró de nuestras instalaciones el:</p>
+                    <div class="text-pd_green font-mono text-sm font-bold" id="deliveryTimeLabel">---</div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+   <footer class="w-full bg-pd_black py-8 border-t border-white/5 text-center text-[11px] text-gray-600">
+    <p>
+        &copy; 2026 Pro Detailing Guatemala. Todos los derechos reservados. 
+        <span class="block sm:inline sm:ml-2 text-gray-500/80 tracking-wide">
+            Empowered by <span class="text-pd_gold/80 font-semibold font-mono hover:text-pd_gold transition duration-300">Antony de León</span>
+        </span>
+    </p>
+</footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+        // IMPORTANTE: Añadimos onSnapshot para la sincronización activa en tiempo real
+        import { getFirestore, collection, onSnapshot, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCOasyIyNAIqK0Ho7abAFmfNk5C8ItxRQ0",
+            authDomain: "pro-detailing-pac.firebaseapp.com",
+            projectId: "pro-detailing-pac",
+            storageBucket: "pro-detailing-pac.firebasestorage.app",
+            messagingSenderId: "420595572385",
+            appId: "1:420595572385:web:708f6881aa7908719e9ae0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Variable global para poder apagar la escucha activa cuando el usuario decida regresar y buscar otra placa
+        let unsubscribeTracking = null;
+
+        window.showSearchView = function() {
+            // Apagar listener activo para ahorrar memoria y cuotas de Firebase
+            if (unsubscribeTracking) {
+                unsubscribeTracking();
+                unsubscribeTracking = null;
+            }
+            document.getElementById('searchView').classList.remove('hidden');
+            document.getElementById('statusResultView').classList.add('hidden');
+            document.getElementById('errorMessage').classList.add('hidden');
+            document.getElementById('trackingForm').reset();
+        };
+
+        async function handleTracking(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('searchEmail').value.trim().toLowerCase();
+            const plate = document.getElementById('searchPlate').value.trim().toUpperCase();
+            const errMsg = document.getElementById('errorMessage');
+
+            errMsg.classList.add('hidden');
+
+            try {
+                const qBookings = query(
+                    collection(db, "bookings"), 
+                    where("email", "==", email),
+                    where("plate", "==", plate),
+                    orderBy("timestamp", "desc"),
+                    limit(1)
+                );
+                
+                // CAMBIO CLAVE: Cambiamos getDocs por onSnapshot para actualizar el flujo automáticamente
+                unsubscribeTracking = onSnapshot(qBookings, (querySnap) => {
+                    if (querySnap.empty) {
+                        errMsg.classList.remove('hidden');
+                        document.getElementById('searchView').classList.remove('hidden');
+                        document.getElementById('statusResultView').classList.add('hidden');
+                        return;
+                    }
+
+                    const booking = querySnap.docs[0].data();
+                    showStatusResult(booking);
+                }, (error) => {
+                    console.error("Error en el canal de escucha en tiempo real: ", error);
+                    errMsg.classList.remove('hidden');
+                });
+
+            } catch (error) {
+                console.error("Error al configurar la consulta: ", error);
+                errMsg.classList.remove('hidden');
+            }
+        }
+
+        function showStatusResult(booking) {
+            document.getElementById('searchView').classList.add('hidden');
+            const resultView = document.getElementById('statusResultView');
+            resultView.classList.remove('hidden');
+
+            document.getElementById('resClientId').innerText = booking.clientId || "NUEVO";
+            document.getElementById('resCarName').innerText = booking.car;
+            document.getElementById('resServiceName').innerText = booking.service;
+            document.getElementById('resPlate').innerText = booking.plate;
+
+            resetTimeline();
+
+            const status = booking.status; // 'Pendiente' | 'Confirmado' | 'Ingresado' | 'Entregado' | 'Cancelado'
+
+            if (status === 'Pendiente') {
+                setActiveStep(1, "En Diagnóstico", "pd_gold");
+            } 
+            else if (status === 'Confirmado') {
+                setCompletedStep(1);
+                setActiveStep(2, "Cita Aprobada", "pd_gold");
+            } 
+            else if (status === 'Ingresado') {
+                setCompletedStep(1);
+                setCompletedStep(2);
+                setActiveStep(2, "Aplicando Detallado", "pd_blue");
+            }
+            else if (status === 'Entregado') {
+                setCompletedStep(1);
+                setCompletedStep(2);
+                setCompletedStep(3, "Servicio Completado");
+                
+                const dBox = document.getElementById('deliveryBox');
+                const dTimeLabel = document.getElementById('deliveryTimeLabel');
+                dBox.classList.remove('hidden');
+                dTimeLabel.innerText = `${booking.deliveryDate} a las ${booking.deliveryTime}`;
+            } 
+            else if (status === 'Cancelado') {
+                setErrorStep(1, "Cita Declinada");
+            }
+        }
+
+        function resetTimeline() {
+            document.getElementById('deliveryBox').classList.add('hidden');
+            for (let i = 1; i <= 3; i++) {
+                const circle = document.getElementById(`circle${i}`);
+                circle.className = "absolute -left-8 w-7 h-7 rounded-full bg-pd_black border border-white/20 flex items-center justify-center";
+                
+                const icon = document.getElementById(`icon${i}`);
+                icon.className = "fa-regular fa-calendar-check text-xs text-gray-500";
+                if(i === 2) icon.className = "fa-solid fa-screwdriver-wrench text-xs text-gray-500";
+                if(i === 3) icon.className = "fa-solid fa-flag-checkered text-xs text-gray-500";
+                
+                const title = document.getElementById(`title${i}`);
+                if(i === 1) title.innerText = "1. Diagnóstico y Evaluación";
+                if(i === 2) title.innerText = "2. En Proceso de Detallado";
+                if(i === 3) title.innerText = "3. Servicio Finalizado e Historial";
+                title.className = "text-xs uppercase tracking-wider font-bold text-gray-400";
+            }
+        }
+
+        function setActiveStep(num, statusLabel = "", colorClass = "pd_gold") {
+            const circle = document.getElementById(`circle${num}`);
+            const textClass = colorClass === "pd_blue" ? "text-pd_blue" : "text-pd_gold";
+            const borderClass = colorClass === "pd_blue" ? "border-pd_blue shadow-[0_0_10px_rgba(10,132,255,0.3)]" : "border-pd_gold shadow-[0_0_10px_rgba(212,175,55,0.3)]";
+            const badgeBg = colorClass === "pd_blue" ? "bg-pd_blue/10" : "bg-pd_gold/10";
+            
+            circle.className = `absolute -left-8 w-7 h-7 rounded-full bg-pd_black border-2 flex items-center justify-center ${borderClass}`;
+            
+            const icon = document.getElementById(`icon${num}`);
+            icon.className = icon.className.replace('text-gray-500', textClass);
+
+            const title = document.getElementById(`title${num}`);
+            title.className = `text-xs uppercase tracking-wider font-bold ${textClass}`;
+            if (statusLabel) {
+                title.innerHTML += ` <span class="text-[9px] font-black tracking-widest ${badgeBg} ${textClass} px-1.5 py-0.5 rounded ml-2">${statusLabel}</span>`;
+            }
+        }
+
+        function setCompletedStep(num, statusLabel = "") {
+            const circle = document.getElementById(`circle${num}`);
+            circle.className = "absolute -left-8 w-7 h-7 rounded-full bg-pd_black border-2 border-pd_green flex items-center justify-center shadow-[0_0_10px_rgba(48,209,88,0.3)]";
+            
+            const icon = document.getElementById(`icon${num}`);
+            icon.className = icon.className.replace('text-gray-500', 'text-pd_green');
+
+            const title = document.getElementById(`title${num}`);
+            title.className = "text-xs uppercase tracking-wider font-bold text-pd_green";
+            if (statusLabel) {
+                title.innerHTML += ` <span class="text-[9px] font-black tracking-widest bg-pd_green/10 text-pd_green px-1.5 py-0.5 rounded ml-2">${statusLabel}</span>`;
+            }
+        }
+
+        function setErrorStep(num, statusLabel = "") {
+            const circle = document.getElementById(`circle${num}`);
+            circle.className = "absolute -left-8 w-7 h-7 rounded-full bg-pd_black border-2 border-red-500 flex items-center justify-center shadow-[0_0_10px_rgba(239,68,68,0.3)]";
+            
+            const icon = document.getElementById(`icon${num}`);
+            icon.className = icon.className.replace('text-gray-500', 'text-red-500');
+
+            const title = document.getElementById(`title${num}`);
+            title.className = "text-xs uppercase tracking-wider font-bold text-red-500";
+            if (statusLabel) {
+                title.innerHTML += ` <span class="text-[9px] font-black tracking-widest bg-red-500/10 text-red-500 px-1.5 py-0.5 rounded ml-2">${statusLabel}</span>`;
+            }
+        }
+
+        document.getElementById('trackingForm').onsubmit = handleTracking;
+    </script>
+</body>
+</html>
