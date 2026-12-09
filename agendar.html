@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reserva Cliente Frecuente - Pro Detailing Premium Auto Care</title>
+    <title>Reserva Cliente Pro Detailing</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
@@ -38,14 +38,11 @@
 </head>
 <body class="bg-pd_black text-pd_white font-sans antialiased relative overflow-x-hidden elite-bg-mesh min-h-screen flex flex-col justify-between">
 
-    <header class="w-full bg-pd_black/95 border-b border-white/5 backdrop-blur-md sticky top-0 z-50">
+ <header class="w-full bg-pd_black/95 border-b border-white/5 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <img src="logo.png" alt="Pro Detailing Logo" class="w-10 h-10 object-contain">
-                <div>
-                    <span class="text-md font-bold tracking-widest text-pd_white uppercase block">PRO DETAILING</span>
-                    <span class="text-[10px] block text-gray-400 font-light tracking-wide uppercase">Portal de Clientes</span>
-                </div>
+            <div>
+                <span class="text-md font-bold tracking-widest text-pd_white uppercase block">PRO DETAILING</span>
+                <span class="text-[10px] block text-gray-400 font-light tracking-wide uppercase">Portal de Clientes</span>
             </div>
             <a href="index.html" class="text-xs uppercase tracking-wider text-gray-400 hover:text-pd_gold transition flex items-center gap-2">
                 <i class="fa-solid fa-arrow-left-long"></i> Volver al Inicio
@@ -53,12 +50,10 @@
         </div>
     </header>
 
-    <main class="flex-1 flex items-center justify-center px-4 py-12 md:py-20">
+ <main class="flex-1 flex items-center justify-center px-4 py-12 md:py-20">
         <div class="w-full max-w-3xl bg-pd_gray p-8 md:p-12 rounded-3xl border border-white/5 shadow-2xl backdrop-blur-md relative">
             <div class="text-center mb-10">
-                <div class="w-14 h-14 bg-pd_black rounded-full border border-pd_gold/30 flex items-center justify-center mx-auto mb-4">
-                    <i class="fa-solid fa-star text-pd_gold text-lg"></i>
-                </div>
+                <img src="logo.png" alt="Pro Detailing Logo" class="w-24 h-16 object-contain mx-auto mb-4">
                 <span class="text-pd_gold uppercase tracking-widest text-[10px] font-bold block mb-1">Acceso Preferencial</span>
                 <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight uppercase text-white">Reserva Cliente Frecuente</h1>
                 <div class="w-12 h-[2px] bg-pd_gold mx-auto mt-4"></div>
@@ -85,6 +80,10 @@
                             <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Correo Electrónico</label>
                             <input type="email" id="clientEmail" required placeholder="Ej. carlos@correo.com" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
                         </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Dirección / Residencial o Zona</label>
+                            <input type="text" id="clientAddress" required placeholder="Ej. Residenciales Cayalá, Zona 16 / Casa o Apt" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                        </div>
                     </div>
                 </div>
 
@@ -105,17 +104,17 @@
                             <input type="number" id="carYear" required min="1900" max="2027" placeholder="Ej. 2026" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
                         </div>
                         <div>
-                            <!-- Campo de Placa añadido para diferenciar vehículos del mismo cliente -->
                             <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Placas / Matrícula</label>
                             <input type="text" id="carPlate" required placeholder="Ej. P-123ABC" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. Detalles del Servicio -->
-                <div class="pt-2">
-                    <h3 class="text-xs uppercase tracking-wider text-pd_gold font-bold mb-4 border-b border-white/5 pb-2">3. Detalles del Servicio</h3>
-                    <div class="grid md:grid-cols-3 gap-5">
+                <!-- 3. Detalles del Servicio y Disponibilidad -->
+                <div class="pt-2 space-y-5">
+                    <h3 class="text-xs uppercase tracking-wider text-pd_gold font-bold border-b border-white/5 pb-2">3. Detalles del Servicio y Disponibilidad</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Servicio a Solicitar</label>
                             <select id="clientService" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
@@ -124,10 +123,6 @@
                                 <option value="PPF Track Package">Protección de Frente (PPF Track Package)</option>
                                 <option value="Tratamiento Cerámico High-End">Tratamiento Cerámico High-End</option>
                             </select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Fecha Sugerida</label>
-                            <input type="date" id="clientDate" required class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
                         </div>
                         <div>
                             <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Hora Sugerida</label>
@@ -140,9 +135,63 @@
                             </select>
                         </div>
                     </div>
+
+                    <!-- MINI CALENDARIO DE DISPONIBILIDAD -->
+                    <div class="bg-pd_black/90 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-wider text-gray-300 font-bold">Selecciona una Fecha Disponible</span>
+                                <span id="selectedDateFeedback" class="text-xs text-pd_gold font-semibold block mt-0.5">Ningún día seleccionado</span>
+                            </div>
+                            <div class="flex items-center gap-2 self-start sm:self-auto">
+                                <button type="button" id="prevMonthBtn" class="w-8 h-8 rounded-lg bg-pd_gray hover:bg-white/10 border border-white/10 text-xs text-white flex items-center justify-center transition">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <span id="clientCalendarMonthLabel" class="text-xs font-bold uppercase tracking-wider text-pd_gold min-w-[135px] text-center">
+                                    Mes Año
+                                </span>
+                                <button type="button" id="nextMonthBtn" class="w-8 h-8 rounded-lg bg-pd_gray hover:bg-white/10 border border-white/10 text-xs text-white flex items-center justify-center transition">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Leyenda compacta -->
+                        <div class="flex flex-wrap items-center gap-4 text-[10px] text-gray-400 uppercase tracking-wider">
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/20 border border-emerald-400/60 inline-block"></span> Disponible
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-pd_gold inline-block"></span> Seleccionado
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded-sm bg-red-500/15 border border-red-500/40 text-red-400 inline-flex items-center justify-center text-[8px] font-black">X</span> No disponible
+                            </span>
+                        </div>
+
+                        <!-- Días de la semana -->
+                        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase tracking-wider text-gray-500">
+                            <div>Lun</div>
+                            <div>Mar</div>
+                            <div>Mié</div>
+                            <div>Jue</div>
+                            <div>Vie</div>
+                            <div>Sáb</div>
+                            <div>Dom</div>
+                        </div>
+
+                        <!-- Cuadrícula del mes -->
+                        <div id="clientCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+                        <!-- Campo oculto sincronizado con el calendario -->
+                        <input type="hidden" id="clientDate" required>
+                        <p id="dateValidationError" class="hidden text-xs text-red-400 font-semibold">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i>Por favor selecciona un día disponible en el calendario antes de confirmar.
+                        </p>
+                    </div>
                 </div>
 
-                <div class="pt-6">
+                <div class="pt-4">
                     <button type="submit" class="w-full bg-pd_gold hover:bg-pd_gold_hover text-black uppercase font-bold tracking-widest py-4 rounded-lg transition duration-300 shadow-xl text-xs elite-gold-glow">
                         Confirmar y Agendar Turno Previo
                     </button>
@@ -155,7 +204,7 @@
 
    <footer class="w-full bg-pd_black py-8 border-t border-white/5 text-center text-[11px] text-gray-600">
     <p>
-        &copy; 2026 Pro Detailing Guatemala. Todos los derechos reservados. 
+        © 2026 Pro Detailing Guatemala. Todos los derechos reservados. 
         <span class="block sm:inline sm:ml-2 text-gray-500/80 tracking-wide">
             Empowered by <span class="text-pd_gold/80 font-semibold font-mono hover:text-pd_gold transition duration-300">Antony de León</span>
         </span>
@@ -164,7 +213,8 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCOasyIyNAIqK0Ho7abAFmfNk5C8ItxRQ0",
@@ -177,69 +227,269 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        const rtdb = getDatabase(app);
 
-        async function handleFrequentBooking(e) {
+        let allBookings = [];
+        let dayCapacityConfig = {};
+        let selectedDateISO = "";
+
+        const getLocalTodayISO = () => {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        };
+
+        const todayISO = getLocalTodayISO();
+        const [initY, initM] = todayISO.split('-').map(Number);
+        let viewYear = initY;
+        let viewMonth = initM - 1; // 0-indexed
+
+        function getDayConfig(dateStr) {
+            const cfg = dayCapacityConfig[dateStr] || {};
+            return {
+                maxGroups: cfg.maxGroups === 2 ? 2 : 1,
+                blocked: Boolean(cfg.blocked)
+            };
+        }
+
+        function getActiveBookingsForDate(dateStr) {
+            return allBookings.filter((b) => {
+                if (!b.date) return false;
+                if (b.status === 'Cancelado' || b.status === 'Entregado') return false;
+                return String(b.date).slice(0, 10) === dateStr;
+            });
+        }
+
+        function isDateAvailable(dateStr) {
+            // No permitir fechas pasadas
+            if (dateStr < todayISO) return false;
+            const cfg = getDayConfig(dateStr);
+            if (cfg.blocked) return false;
+            const dayBookings = getActiveBookingsForDate(dateStr);
+            return dayBookings.length < cfg.maxGroups;
+        }
+
+        function formatHumanDate(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const formatted = dt.toLocaleDateString('es-GT', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+        }
+
+        function updateSelectedDateUI() {
+            const hiddenInput = document.getElementById('clientDate');
+            const feedback = document.getElementById('selectedDateFeedback');
+            const errEl = document.getElementById('dateValidationError');
+
+            if (selectedDateISO && !isDateAvailable(selectedDateISO)) {
+                selectedDateISO = "";
+            }
+
+            hiddenInput.value = selectedDateISO;
+            if (selectedDateISO) {
+                feedback.textContent = `Fecha elegida: ${formatHumanDate(selectedDateISO)}`;
+                feedback.className = "text-xs text-pd_gold font-semibold block mt-0.5";
+                errEl.classList.add('hidden');
+            } else {
+                feedback.textContent = "Ningún día seleccionado (haz clic en una fecha libre)";
+                feedback.className = "text-xs text-gray-400 block mt-0.5";
+            }
+        }
+
+        function renderClientCalendar() {
+            const grid = document.getElementById('clientCalendarGrid');
+            const monthLabel = document.getElementById('clientCalendarMonthLabel');
+            if (!grid || !monthLabel) return;
+
+            const monthDate = new Date(viewYear, viewMonth, 1);
+            const monthText = monthDate.toLocaleDateString('es-GT', { month: 'long', year: 'numeric' });
+            monthLabel.textContent = monthText.charAt(0).toUpperCase() + monthText.slice(1);
+
+            const firstDay = new Date(viewYear, viewMonth, 1);
+            const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+            grid.innerHTML = '';
+
+            // Espacios vacíos iniciales
+            for (let i = 0; i < startOffset; i++) {
+                const spacer = document.createElement('div');
+                spacer.className = "h-10 rounded-lg bg-white/[0.02]";
+                grid.appendChild(spacer);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isPast = dateStr < todayISO;
+                const available = isDateAvailable(dateStr);
+                const isSelected = dateStr === selectedDateISO;
+
+                const btn = document.createElement('button');
+                btn.type = "button";
+
+                if (isPast) {
+                    btn.disabled = true;
+                    btn.className = "h-10 rounded-lg bg-white/[0.02] border border-white/5 text-gray-600 text-xs font-mono cursor-not-allowed flex items-center justify-center";
+                    btn.textContent = day;
+                } else if (!available) {
+                    // Día lleno o bloqueado -> mostrar número tachado y X roja
+                    btn.disabled = true;
+                    btn.title = "Fecha no disponible";
+                    btn.className = "h-10 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 cursor-not-allowed flex flex-col items-center justify-center relative select-none";
+                    btn.innerHTML = `
+                        <span class="text-[10px] font-mono leading-none opacity-60 line-through">${day}</span>
+                        <span class="text-[11px] font-black leading-none text-red-400 mt-0.5">X</span>
+                    `;
+                } else if (isSelected) {
+                    btn.className = "h-10 rounded-lg bg-pd_gold text-pd_black border border-pd_gold font-black text-xs font-mono shadow-[0_0_12px_rgba(212,175,55,0.45)] flex items-center justify-center transition";
+                    btn.textContent = day;
+                } else {
+                    btn.className = "h-10 rounded-lg bg-emerald-500/10 hover:bg-pd_gold/20 border border-emerald-500/30 hover:border-pd_gold text-white text-xs font-mono font-bold flex items-center justify-center transition cursor-pointer";
+                    btn.textContent = day;
+                    btn.onclick = () => {
+                        selectedDateISO = dateStr;
+                        updateSelectedDateUI();
+                        renderClientCalendar();
+                    };
+                }
+
+                grid.appendChild(btn);
+            }
+        }
+
+        document.getElementById('prevMonthBtn').onclick = () => {
+            viewMonth -= 1;
+            if (viewMonth < 0) {
+                viewMonth = 11;
+                viewYear -= 1;
+            }
+            renderClientCalendar();
+        };
+
+        document.getElementById('nextMonthBtn').onclick = () => {
+            viewMonth += 1;
+            if (viewMonth > 11) {
+                viewMonth = 0;
+                viewYear += 1;
+            }
+            renderClientCalendar();
+        };
+
+        // Escuchar en tiempo real las reservas existentes y la configuración de grupos/bloqueos del admin
+        onSnapshot(collection(db, "bookings"), (snapshot) => {
+            allBookings = [];
+            snapshot.forEach((docSnap) => {
+                allBookings.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            updateSelectedDateUI();
+            renderClientCalendar();
+        });
+
+        onValue(ref(rtdb, 'pro_detailing_day_capacity'), (snapshot) => {
+            dayCapacityConfig = snapshot.val() || {};
+            updateSelectedDateUI();
+            renderClientCalendar();
+        });
+
+        renderClientCalendar();
+
+       async function handleFrequentBooking(e) {
             e.preventDefault();
-            
+
+            const chosenDate = document.getElementById('clientDate').value;
+            const errEl = document.getElementById('dateValidationError');
+            const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+
+            if (!chosenDate || !isDateAvailable(chosenDate)) {
+                errEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i>Por favor selecciona un día disponible en el calendario antes de confirmar.`;
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            const addressInput = document.getElementById('clientAddress');
+            const address = addressInput ? addressInput.value.trim() : "";
+
+            if (!address) {
+                errEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i>Por favor ingresa la dirección, residencial o zona del servicio.`;
+                errEl.classList.remove('hidden');
+                if (addressInput) addressInput.focus();
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            if (submitBtn) submitBtn.disabled = true;
+
             const email = document.getElementById('clientEmail').value.trim().toLowerCase();
-            const phone = document.getElementById('clientPhone').value;
-            const firstName = document.getElementById('clientName').value;
-            const lastName = document.getElementById('clientLastName').value;
-            const make = document.getElementById('carMake').value;
-            const carModel = document.getElementById('carModel').value;
-            const year = document.getElementById('carYear').value;
-            const plate = document.getElementById('carPlate').value.trim().toUpperCase(); // Obtener valor de placa
+            const phone = document.getElementById('clientPhone').value.trim();
+            const firstName = document.getElementById('clientName').value.trim();
+            const lastName = document.getElementById('clientLastName').value.trim();
+            const make = document.getElementById('carMake').value.trim();
+            const carModel = document.getElementById('carModel').value.trim();
+            const year = document.getElementById('carYear').value.trim();
+            const plate = document.getElementById('carPlate').value.trim().toUpperCase();
             const fullName = `${firstName} ${lastName}`;
 
+            // Asignar automáticamente Grupo 1 o Grupo 2 según disponibilidad del día
+            const existingDayCars = getActiveBookingsForDate(chosenDate);
+            const cfg = getDayConfig(chosenDate);
+            const group1Occupied = existingDayCars.some((c) => (c.group || 'Grupo 1') === 'Grupo 1');
+            const assignedGroup = (!group1Occupied) ? 'Grupo 1' : (cfg.maxGroups === 2 ? 'Grupo 2' : 'Grupo 1');
             let clientId = "";
 
             try {
-                // Buscamos al cliente utilizando el correo electrónico
                 const qClients = query(collection(db, "clients"), where("email", "==", email));
                 const querySnap = await getDocs(qClients);
 
                 if (!querySnap.empty) {
                     clientId = querySnap.docs[0].data().id;
                 } else {
-                    // Generar un nuevo ID incremental en caso de no existir
                     const allClientsSnap = await getDocs(collection(db, "clients"));
                     const nextNum = allClientsSnap.size + 1001;
                     clientId = `PD-${nextNum}`;
 
-                    // Guardamos la información base del nuevo cliente incluyendo el email
                     await addDoc(collection(db, "clients"), {
                         id: clientId,
                         name: fullName,
                         phone: phone,
-                        email: email
+                        email: email,
+                        address: address
                     });
                 }
 
-                // Guardar la nueva cita en Cloud Firestore indexando placa, email y id de cliente
                 await addDoc(collection(db, "bookings"), {
                     clientId: clientId,
                     name: fullName,
                     phone: phone,
                     email: email,
-                    car: `${make} ${carModel} (${year})`,
-                    plate: plate, // Guardado de placa para control de historial multivehículo
+                    address: address,
+                    car: `${make} ${carModel}`,
+                    year: year,
+                    plate: plate,
                     service: document.getElementById('clientService').value,
-                    date: document.getElementById('clientDate').value,
+                    date: chosenDate,
                     time: document.getElementById('clientTime').value,
+                    group: assignedGroup,
                     status: 'Pendiente',
                     timestamp: Date.now()
                 });
 
                 const notification = document.getElementById('successNotification');
                 if (notification) {
-                    notification.innerHTML = `¡Reserva Procesada! Tu ID de Cliente VIP es: <span class="text-white font-mono font-bold">${clientId}</span>.`;
+                    notification.innerHTML = `¡Solicitud Enviada! Tu ID de Cliente VIP es: <span class="text-white font-mono font-bold">${clientId}</span>. Queda pendiente de aprobación.`;
                     notification.classList.remove('hidden');
                     setTimeout(() => {
                         window.location.href = "index.html";
                     }, 4000);
                 }
-            } catch(error) {
+            } catch (error) {
                 console.error("Error cargando a Firebase: ", error);
+                if (submitBtn) submitBtn.disabled = false;
+                errEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i>No se pudo enviar la solicitud. Revisa tu conexión e inténtalo de nuevo.`;
+                errEl.classList.remove('hidden');
             }
         }
 
