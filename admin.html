@@ -32,7 +32,7 @@
     </script>
     <style>
         /* Personalización de barra de scroll en modo oscuro */
-        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #242427; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #3A3A3C; }
@@ -58,7 +58,7 @@
 
     <header class="bg-brand_bg border-b border-brand_border py-10 px-8 relative flex flex-col items-center justify-center">
         <div class="absolute left-8 top-1/2 -translate-y-1/2 hidden md:flex items-center text-[10px] tracking-[0.2em] text-brand_muted uppercase font-bold">
-            <span class="w-2 h-2 bg-brand_green rounded-full mr-2.5 shadow-[0_0_8px_#30D158]"></span> En Línea
+         
         </div>
 
         <div class="flex flex-col items-center text-center space-y-4">
@@ -72,6 +72,7 @@
         </div>
     </header>
 
+    <!-- MODAL FINALIZAR SERVICIO (EXISTENTE) -->
     <div id="completionModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-brand_surface border border-brand_border rounded-3xl p-8 w-full max-w-md space-y-6">
             <div class="text-center">
@@ -97,10 +98,241 @@
         </div>
     </div>
 
+    <!-- MODAL DETALLE COMPLETO DEL VEHÍCULO EN AGENDA -->
+    <div id="carDetailModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-brand_surface border border-brand_border rounded-3xl p-7 w-full max-w-lg space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 border-b border-brand_border pb-4">
+                <div>
+                    <span id="detailStatusBadge" class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_gold/10 text-brand_gold border border-brand_gold/20 inline-block mb-2">Pendiente</span>
+                    <h3 id="detailCarTitle" class="text-lg font-black uppercase tracking-wide text-white">Vehículo</h3>
+                    <p id="detailSubtitle" class="text-xs text-brand_muted mt-0.5">Fecha · Grupo</p>
+                </div>
+                <button onclick="closeCarDetailModal()" class="text-brand_muted hover:text-white p-1.5">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+
+           <div id="detailViewSection" class="space-y-4">
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-brand_bg border border-brand_border rounded-2xl p-3.5">
+                        <span class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Cliente</span>
+                        <span id="detailClientName" class="font-bold text-white block">-</span>
+                        <span id="detailClientId" class="text-[10px] font-mono text-brand_gold block mt-0.5">-</span>
+                    </div>
+                    <div class="bg-brand_bg border border-brand_border rounded-2xl p-3.5">
+                        <span class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Contacto</span>
+                        <span id="detailPhone" class="font-mono text-white block">-</span>
+                        <span id="detailEmail" class="text-[10px] text-brand_muted block truncate mt-0.5">-</span>
+                    </div>
+                    <div class="bg-brand_bg border border-brand_border rounded-2xl p-3.5">
+                        <span class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Modelo / Año</span>
+                        <span id="detailModelYear" class="font-bold text-white block">-</span>
+                        <span id="detailPlate" class="text-[10px] font-mono text-brand_gold uppercase block mt-0.5">Placa: -</span>
+                    </div>
+                    <div class="bg-brand_bg border border-brand_border rounded-2xl p-3.5">
+                        <span class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Servicio / Grupo</span>
+                        <span id="detailService" class="font-bold text-brand_gold block">-</span>
+                        <span id="detailGroup" class="text-[10px] text-brand_text block mt-0.5">-</span>
+                    </div>
+                </div>
+
+                <div class="bg-brand_bg border border-brand_border rounded-2xl p-3.5">
+                    <span class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Dirección / Ubicación</span>
+                    <p id="detailAddress" class="text-xs text-white font-semibold">-</p>
+                </div>
+
+                <div class="bg-brand_bg border border-brand_border rounded-2xl p-3.5">
+                    <span class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Notas / Observaciones</span>
+                    <p id="detailNotes" class="text-xs text-brand_text/90 whitespace-pre-line">Sin notas adicionales.</p>
+                </div>
+
+                <div id="detailApprovalActions" class="flex flex-wrap gap-2.5 pt-1"></div>
+
+                <div class="flex gap-2.5 pt-2 border-t border-brand_border">
+                    <button onclick="openEditBookingInModal()" class="flex-1 bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold text-[10px] tracking-widest uppercase py-3 rounded-xl transition">
+                        <i class="fa-solid fa-pen mr-1.5"></i>Editar
+                    </button>
+                    <button onclick="deleteBookingFromModal()" class="bg-brand_red/10 hover:bg-brand_red text-brand_red hover:text-white border border-brand_red/30 font-bold text-[10px] tracking-widest uppercase px-4 py-3 rounded-xl transition">
+                        <i class="fa-solid fa-trash mr-1"></i>Eliminar
+                    </button>
+                </div>
+            </div>
+
+            <div id="detailEditSection" class="hidden space-y-3">
+                <input type="hidden" id="editBookingId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Nombre Cliente</label>
+                        <input type="text" id="editBookingName" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Teléfono</label>
+                        <input type="text" id="editBookingPhone" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Vehículo / Modelo</label>
+                        <input type="text" id="editBookingCar" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Año</label>
+                        <input type="text" id="editBookingYear" placeholder="Ej. 2024" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Placa</label>
+                        <input type="text" id="editBookingPlate" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white uppercase focus:outline-none focus:border-brand_gold">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Servicio</label>
+                        <input type="text" id="editBookingService" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Fecha</label>
+                        <input type="date" id="editBookingDate" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Grupo de Trabajo</label>
+                        <select id="editBookingGroup" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                            <option value="Grupo 1">Grupo 1</option>
+                            <option value="Grupo 2">Grupo 2</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Dirección / Ubicación</label>
+                    <input type="text" id="editBookingAddress" placeholder="Ej. Residenciales Cayalá, Zona 16" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Notas</label>
+                    <textarea id="editBookingNotes" rows="2" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold"></textarea>
+                </div>
+                <div class="flex gap-2.5 pt-2">
+                    <button onclick="cancelEditBookingInModal()" class="flex-1 bg-white/5 hover:bg-white/10 text-brand_muted border border-white/10 font-bold text-[10px] tracking-widest uppercase py-3 rounded-xl transition">Cancelar</button>
+                    <button onclick="saveEditedBooking()" class="flex-1 bg-brand_gold hover:bg-brand_gold_hover text-brand_bg font-black text-[10px] tracking-widest uppercase py-3 rounded-xl transition">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- MODAL CONFIRMACIÓN PERSONALIZADO -->
+    <div id="confirmModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+        <div class="bg-brand_surface border border-brand_border rounded-3xl p-7 w-full max-w-sm space-y-5 shadow-2xl">
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-brand_red/10 border border-brand_red/30 text-brand_red flex items-center justify-center mx-auto text-lg">
+                    <i id="confirmModalIcon" class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="confirmModalTitle" class="text-base font-black uppercase tracking-wider text-white">Confirmar Acción</h3>
+                <p id="confirmModalMessage" class="text-xs text-brand_muted leading-relaxed">¿Seguro que deseas eliminar este registro?</p>
+            </div>
+            <div class="flex gap-3 pt-1">
+                <button id="confirmCancelBtn" type="button" class="flex-1 bg-white/5 hover:bg-white/10 text-brand_muted border border-white/10 font-bold text-[10px] tracking-widest uppercase py-3 rounded-xl transition">
+                    Cancelar
+                </button>
+                <button id="confirmAcceptBtn" type="button" class="flex-1 bg-brand_red hover:bg-red-500 text-white font-black text-[10px] tracking-widest uppercase py-3 rounded-xl transition shadow-[0_0_15px_rgba(255,69,58,0.25)]">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE TOASTS -->
+    <div id="toastContainer" class="fixed top-6 right-6 z-[70] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- MODAL AGREGAR CARRO MANUALMENTE EN AGENDA -->
+    <div id="addCarAgendaModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-brand_surface border border-brand_border rounded-3xl p-7 w-full max-w-lg space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-brand_border pb-3">
+                <div>
+                    <span class="text-[9px] font-black uppercase tracking-widest text-brand_gold">Agenda Diaria</span>
+                    <h3 class="text-base font-black uppercase tracking-wide text-white">Agregar Carro a la Agenda</h3>
+                </div>
+                <button onclick="closeAddCarAgendaModal()" class="text-brand_muted hover:text-white p-1.5">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Fecha *</label>
+                    <input type="date" id="newAgendaDate" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Grupo *</label>
+                    <select id="newAgendaGroup" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                        <option value="Grupo 1">Grupo 1</option>
+                        <option value="Grupo 2">Grupo 2</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Nombre del Cliente *</label>
+                    <input type="text" id="newAgendaName" placeholder="Ej. Carlos Méndez" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Teléfono *</label>
+                    <input type="text" id="newAgendaPhone" placeholder="Ej. +502 5555 1234" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Vehículo / Modelo *</label>
+                    <input type="text" id="newAgendaCar" placeholder="Ej. Porsche 911 Carrera" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Año</label>
+                    <input type="text" id="newAgendaYear" placeholder="Ej. 2024" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Placa</label>
+                    <input type="text" id="newAgendaPlate" placeholder="Ej. P-123XYZ" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white uppercase focus:outline-none focus:border-brand_gold">
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Servicio *</label>
+                    <input type="text" id="newAgendaService" list="commonServicesList" placeholder="Ej. PPF Full Front" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                    <datalist id="commonServicesList">
+                        <option value="PPF Full Front"></option>
+                        <option value="PPF Full Body"></option>
+                        <option value="Recubrimiento Cerámico"></option>
+                        <option value="Corrección de Pintura + Cerámico"></option>
+                        <option value="Detallado Integral"></option>
+                    </datalist>
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Correo (Opcional)</label>
+                    <input type="email" id="newAgendaEmail" placeholder="cliente@correo.com" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                </div>
+                <div>
+                    <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Estado Inicial</label>
+                    <select id="newAgendaStatus" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+                        <option value="Confirmado">Confirmado (Aprobado)</option>
+                        <option value="Pendiente">Pendiente de Aprobación</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Dirección / Ubicación</label>
+                <input type="text" id="newAgendaAddress" placeholder="Ej. Residenciales Cayalá, Zona 16" class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold">
+            </div>
+
+            <div>
+                <label class="block text-[9px] uppercase tracking-widest text-brand_muted font-bold mb-1">Notas</label>
+                <textarea id="newAgendaNotes" rows="2" placeholder="Detalles del vehículo, zona residencial, instrucciones..." class="w-full bg-brand_bg border border-brand_border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand_gold"></textarea>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeAddCarAgendaModal()" class="flex-1 bg-white/5 hover:bg-white/10 text-brand_muted border border-white/10 font-bold text-[10px] tracking-widest uppercase py-3.5 rounded-xl transition">Cancelar</button>
+                <button onclick="saveNewAgendaCar()" class="flex-1 bg-brand_gold hover:bg-brand_gold_hover text-brand_bg font-black text-[10px] tracking-widest uppercase py-3.5 rounded-xl transition shadow-[0_0_15px_rgba(212,175,55,0.2)]">Guardar en Agenda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN DE PESTAÑAS -->
     <div class="w-full max-w-[1600px] mx-auto px-6 md:px-8 mt-6">
-        <div class="flex space-x-1 bg-brand_surface p-1.5 rounded-2xl border border-brand_border w-fit">
+        <div class="flex flex-wrap gap-1 bg-brand_surface p-1.5 rounded-2xl border border-brand_border w-fit">
             <button onclick="switchTab('active-services')" id="tabBtnActive" class="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 bg-brand_gold text-brand_bg shadow-[0_0_15px_rgba(212,175,55,0.25)]">
                 <i class="fa-solid fa-gauge mr-2"></i>Servicios Activos
+            </button>
+            <button onclick="switchTab('agenda')" id="tabBtnAgenda" class="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 text-brand_muted hover:text-brand_text">
+                <i class="fa-solid fa-calendar-days mr-2"></i>Agenda
+                <span id="pendingAgendaBadge" class="hidden ml-1.5 px-1.5 py-0.5 text-[10px] rounded-full bg-brand_red text-white font-black">0</span>
             </button>
             <button onclick="switchTab('history')" id="tabBtnHistory" class="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 text-brand_muted hover:text-brand_text">
                 <i class="fa-solid fa-clock-rotate-left mr-2"></i>Historial
@@ -112,6 +344,7 @@
         
         <section class="w-full flex flex-col space-y-6">
             
+            <!-- PESTAÑA 1: SERVICIOS ACTIVOS (EXISTENTE) -->
             <div id="tabActiveServices" class="space-y-6">
                 <div class="flex justify-between items-end pb-2">
                     <div>
@@ -122,6 +355,102 @@
                 <div id="bookingsContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 overflow-y-auto max-h-[700px] pr-2"></div>
             </div>
 
+            <!-- PESTAÑA 2: AGENDA DIARIA, GRUPOS Y APROBACIONES -->
+            <div id="tabAgenda" class="hidden space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2">
+                    <div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.25em] text-brand_muted">Planificación por Día</h2>
+                        <p class="text-xl font-bold text-brand_text mt-0.5">Agenda de Vehículos, Grupos y Disponibilidad</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="changeAgendaMonth(-1)" class="bg-brand_surface hover:bg-brand_surface_alt border border-brand_border text-white px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <span id="agendaMonthLabel" class="bg-brand_surface border border-brand_border px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-brand_gold min-w-[170px] text-center">
+                            Mes Año
+                        </span>
+                        <button onclick="changeAgendaMonth(1)" class="bg-brand_surface hover:bg-brand_surface_alt border border-brand_border text-white px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <button onclick="goToTodayAgenda()" class="bg-white/5 hover:bg-white/10 border border-white/10 text-brand_text px-3.5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition">
+                            Hoy
+                        </button>
+                        <button onclick="openAddCarAgendaModal()" class="bg-brand_gold hover:bg-brand_gold_hover text-brand_bg px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                            <i class="fa-solid fa-plus mr-1.5"></i>Agregar Carro
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                    <!-- Calendario Mensual -->
+                    <div class="xl:col-span-7 bg-brand_surface border border-brand_border rounded-3xl p-5 md:p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-brand_muted uppercase tracking-wider font-bold">
+                            <span>Haz clic en un día para gestionar grupos o ver carros</span>
+                            <div class="flex items-center gap-3">
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand_green"></span>Cupo libre</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand_gold"></span>Con reserva</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand_red"></span>Lleno / Bloqueado</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-black uppercase tracking-widest text-brand_muted pb-1">
+                            <div>Lun</div>
+                            <div>Mar</div>
+                            <div>Mié</div>
+                            <div>Jue</div>
+                            <div>Vie</div>
+                            <div>Sáb</div>
+                            <div>Dom</div>
+                        </div>
+                        <div id="agendaCalendarGrid" class="grid grid-cols-7 gap-2"></div>
+                    </div>
+
+                    <!-- Panel Lateral: Día Seleccionado, Grupos y Aprobaciones Pendientes -->
+                    <div class="xl:col-span-5 space-y-6">
+                        <div class="bg-brand_surface border border-brand_border rounded-3xl p-6 space-y-5">
+                            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-brand_border pb-4">
+                                <div>
+                                    <span class="text-[9px] font-black uppercase tracking-widest text-brand_gold">Día Seleccionado</span>
+                                    <h3 id="selectedDayHeading" class="text-base font-black text-white mt-0.5">-</h3>
+                                    <p id="selectedDayCapacityText" class="text-xs text-brand_muted mt-0.5">Capacidad: 1 grupo</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button id="btnToggleTwoGroups" onclick="toggleTwoGroupsForSelectedDay()" class="bg-brand_blue/15 hover:bg-brand_blue/25 text-brand_blue border border-brand_blue/30 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition">
+                                        <i class="fa-solid fa-layer-group mr-1"></i>2 Grupos (2 Carros)
+                                    </button>
+                                    <button id="btnToggleBlockDay" onclick="toggleBlockSelectedDay()" class="bg-brand_red/10 hover:bg-brand_red/20 text-brand_red border border-brand_red/30 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition">
+                                        <i class="fa-solid fa-ban mr-1"></i>Bloquear Día
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-brand_muted">Carros Agendados en el Día (Clic para ver ficha)</span>
+                                    <button onclick="openAddCarAgendaModal(selectedAgendaDate)" class="text-[10px] font-bold text-brand_gold hover:underline">
+    + Añadir aquí
+</button>
+                                </div>
+                                <div id="selectedDayCarsList" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Solicitudes Pendientes de Aprobación -->
+                        <div class="bg-brand_surface border border-brand_border rounded-3xl p-6 space-y-4">
+                            <div class="flex items-center justify-between border-b border-brand_border pb-3">
+                                <div>
+                                    <span class="text-[9px] font-black uppercase tracking-widest text-brand_gold">Revisión de Clientes</span>
+                                    <h3 class="text-sm font-black uppercase tracking-wide text-white mt-0.5">Solicitudes Pendientes de Aprobar</h3>
+                                </div>
+                                <span id="pendingRequestsCountText" class="text-xs font-mono font-bold text-brand_gold">0</span>
+                            </div>
+                            <div id="pendingAgendaRequestsList" class="space-y-2.5 max-h-[280px] overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 3: HISTORIAL (EXISTENTE) -->
             <div id="tabHistory" class="hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
                     <div>
@@ -140,6 +469,7 @@
         </section>
     </main>
 
+    <!-- LIVE CHAT FLOTANTE (EXISTENTE) -->
     <button onclick="toggleChatWindow()" id="chatFloatingBubble" class="fixed bottom-6 right-6 w-14 h-14 bg-brand_gold text-brand_bg rounded-full flex items-center justify-center shadow-[0_4px_25px_rgba(212,175,55,0.4)] hover:scale-110 transition-all duration-300 z-40 group border border-brand_gold_hover/20">
         <i class="fa-solid fa-comments text-xl transition-transform group-hover:rotate-6"></i>
         <span id="globalChatNotificationBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-brand_red rounded-full border-2 border-brand_bg animate-pulse"></span>
@@ -172,7 +502,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
-        import { getFirestore, collection, onSnapshot, doc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+        import { getFirestore, collection, onSnapshot, doc, updateDoc, addDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
         import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
 
         const firebaseConfig = {
@@ -192,39 +522,559 @@
         let allChatsCache = {};
         let activeBookings = [];
         let historicalBookings = [];
-        
+        let allBookingsCache = [];
+        let dayCapacityConfig = {}; // { 'YYYY-MM-DD': { maxGroups: 1 | 2, blocked: boolean } }
+        let currentDetailBookingId = null;
+
+        const getLocalTodayISO = () => {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        };
+
+        let selectedAgendaDate = getLocalTodayISO();
+        const [initY, initM] = selectedAgendaDate.split('-').map(Number);
+        let agendaViewYear = initY;
+        let agendaViewMonth = initM - 1; // 0-indexed
+
         let readMessagesCount = JSON.parse(localStorage.getItem('pro_detailing_read_counts')) || {};
 
-        window.toggleChatWindow = function() {
-            const chatWin = document.getElementById('chatFloatingWindow');
-            chatWin.classList.toggle('hidden');
-            if (!chatWin.classList.contains('hidden') && selectedClientId && allChatsCache[selectedClientId]) {
-                readMessagesCount[selectedClientId] = allChatsCache[selectedClientId].length;
-                localStorage.setItem('pro_detailing_read_counts', JSON.stringify(readMessagesCount));
-                renderChatSessions();
-                updateGlobalNotificationBadge();
-            }
-        };
-
+        // ==========================================
+        // NAVEGACIÓN ENTRE PESTAÑAS
+        // ==========================================
         window.switchTab = function(tab) {
             const btnActive = document.getElementById('tabBtnActive');
+            const btnAgenda = document.getElementById('tabBtnAgenda');
             const btnHistory = document.getElementById('tabBtnHistory');
+
             const secActive = document.getElementById('tabActiveServices');
+            const secAgenda = document.getElementById('tabAgenda');
             const secHistory = document.getElementById('tabHistory');
 
-            if (tab === 'active-services') {
-                btnActive.className = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 bg-brand_gold text-brand_bg shadow-[0_0_15px_rgba(212,175,55,0.25)]";
-                btnHistory.className = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 text-brand_muted hover:text-brand_text";
-                secActive.classList.remove('hidden');
-                secHistory.classList.add('hidden');
-            } else {
-                btnHistory.className = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 bg-brand_gold text-brand_bg shadow-[0_0_15px_rgba(212,175,55,0.25)]";
-                btnActive.className = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 text-brand_muted hover:text-brand_text";
-                secActive.classList.add('hidden');
-                secHistory.classList.remove('hidden');
+            const inactiveClass = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 text-brand_muted hover:text-brand_text";
+            const activeClass = "px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition duration-300 bg-brand_gold text-brand_bg shadow-[0_0_15px_rgba(212,175,55,0.25)]";
+
+            btnActive.className = tab === 'active-services' ? activeClass : inactiveClass;
+            btnAgenda.className = tab === 'agenda' ? activeClass : inactiveClass;
+            btnHistory.className = tab === 'history' ? activeClass : inactiveClass;
+
+            secActive.classList.toggle('hidden', tab !== 'active-services');
+            secAgenda.classList.toggle('hidden', tab !== 'agenda');
+            secHistory.classList.toggle('hidden', tab !== 'history');
+
+            if (tab === 'agenda') {
+                renderAgendaView();
             }
         };
 
+        // ==========================================
+        // CAPACIDAD DIARIA / GRUPOS (RTDB)
+        // ==========================================
+        const capacityRef = ref(rtdb, 'pro_detailing_day_capacity');
+        onValue(capacityRef, (snapshot) => {
+            dayCapacityConfig = snapshot.val() || {};
+            renderAgendaView();
+        });
+
+        function getDayConfig(dateStr) {
+            const cfg = dayCapacityConfig[dateStr] || {};
+            return {
+                maxGroups: cfg.maxGroups === 2 ? 2 : 1,
+                blocked: Boolean(cfg.blocked)
+            };
+        }
+
+        function getBookingsForDate(dateStr) {
+            return allBookingsCache.filter((b) => {
+                if (!b.date) return false;
+                if (b.status === 'Cancelado' || b.status === 'Entregado') return false;
+                return String(b.date).slice(0, 10) === dateStr;
+            });
+        }
+
+        window.changeAgendaMonth = function(delta) {
+            agendaViewMonth += delta;
+            if (agendaViewMonth < 0) {
+                agendaViewMonth = 11;
+                agendaViewYear -= 1;
+            } else if (agendaViewMonth > 11) {
+                agendaViewMonth = 0;
+                agendaViewYear += 1;
+            }
+            renderAgendaView();
+        };
+
+        window.goToTodayAgenda = function() {
+            const hoy = getLocalTodayISO();
+            selectedAgendaDate = hoy;
+            const [y, m] = hoy.split('-').map(Number);
+            agendaViewYear = y;
+            agendaViewMonth = m - 1;
+            renderAgendaView();
+        };
+
+        window.selectAgendaDate = function(dateStr) {
+            selectedAgendaDate = dateStr;
+            renderAgendaView();
+        };
+
+        window.toggleTwoGroupsForSelectedDay = async function() {
+            if (!selectedAgendaDate) return;
+            const current = getDayConfig(selectedAgendaDate);
+            const nextMaxGroups = current.maxGroups === 2 ? 1 : 2;
+            await set(ref(rtdb, `pro_detailing_day_capacity/${selectedAgendaDate}`), {
+                maxGroups: nextMaxGroups,
+                blocked: false
+            });
+        };
+
+        window.toggleBlockSelectedDay = async function() {
+            if (!selectedAgendaDate) return;
+            const current = getDayConfig(selectedAgendaDate);
+            const nextBlocked = !current.blocked;
+            await set(ref(rtdb, `pro_detailing_day_capacity/${selectedAgendaDate}`), {
+                maxGroups: nextBlocked ? 0 : current.maxGroups,
+                blocked: nextBlocked
+            });
+        };
+
+        function formatDateHuman(dateStr) {
+            if (!dateStr) return '-';
+            const [y, m, d] = String(dateStr).split('-').map(Number);
+            if (!y || !m || !d) return dateStr;
+            const dt = new Date(y, m - 1, d);
+            return dt.toLocaleDateString('es-GT', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        function renderAgendaView() {
+            const grid = document.getElementById('agendaCalendarGrid');
+            const monthLabel = document.getElementById('agendaMonthLabel');
+            if (!grid || !monthLabel) return;
+
+            const monthDate = new Date(agendaViewYear, agendaViewMonth, 1);
+            const formattedMonth = monthDate.toLocaleDateString('es-GT', { month: 'long', year: 'numeric' });
+            monthLabel.textContent = formattedMonth.charAt(0).toUpperCase() + formattedMonth.slice(1);
+
+            const firstDayOfMonth = new Date(agendaViewYear, agendaViewMonth, 1);
+            // Convertir Domingo=0 a Lunes=0
+            const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
+            const daysInMonth = new Date(agendaViewYear, agendaViewMonth + 1, 0).getDate();
+            const todayStr = getLocalTodayISO();
+
+            grid.innerHTML = '';
+
+            for (let i = 0; i < startOffset; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = "min-h-[92px] rounded-2xl bg-brand_bg/30 border border-white/[0.02]";
+                grid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${agendaViewYear}-${String(agendaViewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const cfg = getDayConfig(dateStr);
+                const dayCars = getBookingsForDate(dateStr);
+                const isSelected = dateStr === selectedAgendaDate;
+                const isToday = dateStr === todayStr;
+                const isFull = cfg.blocked || dayCars.length >= cfg.maxGroups;
+
+                let statusDotClass = "bg-brand_green";
+                let capacityLabel = `${dayCars.length}/${cfg.maxGroups} grupo${cfg.maxGroups > 1 ? 's' : ''}`;
+                if (cfg.blocked) {
+                    statusDotClass = "bg-brand_red";
+                    capacityLabel = "Bloqueado";
+                } else if (isFull) {
+                    statusDotClass = "bg-brand_red";
+                } else if (dayCars.length > 0) {
+                    statusDotClass = "bg-brand_gold";
+                }
+
+                const cell = document.createElement('button');
+                cell.type = "button";
+                cell.onclick = () => selectAgendaDate(dateStr);
+                cell.className = `min-h-[96px] rounded-2xl p-2 text-left flex flex-col justify-between transition border ${
+                    isSelected
+                        ? 'bg-brand_surface_alt border-brand_gold ring-1 ring-brand_gold/50'
+                        : 'bg-brand_bg/70 border-brand_border hover:border-white/20'
+                }`;
+
+                const pillsHtml = dayCars.slice(0, 2).map((c) => {
+                    const isPending = (c.status || 'Pendiente') === 'Pendiente';
+                    const pillStyle = isPending
+                        ? 'bg-brand_gold/15 text-brand_gold border border-brand_gold/30'
+                        : 'bg-brand_green/15 text-brand_green border border-brand_green/30';
+                    return `<div class="text-[9px] font-bold truncate px-1.5 py-0.5 rounded ${pillStyle}">${c.car || 'Vehículo'}</div>`;
+                }).join('');
+
+                const extraCount = dayCars.length > 2 ? `<div class="text-[8px] text-brand_muted font-bold">+${dayCars.length - 2} más</div>` : '';
+
+                cell.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <span class="text-xs font-black ${isToday ? 'text-brand_gold underline' : 'text-white'}">${day}</span>
+                        <span class="w-2 h-2 rounded-full ${statusDotClass}"></span>
+                    </div>
+                    <div class="space-y-1 my-1 w-full">
+                        ${pillsHtml}
+                        ${extraCount}
+                    </div>
+                    <div class="text-[8px] font-mono text-brand_muted truncate w-full">${capacityLabel}</div>
+                `;
+                grid.appendChild(cell);
+            }
+
+            renderSelectedDayPanel();
+            renderPendingAgendaRequests();
+        }
+
+        function renderSelectedDayPanel() {
+            const heading = document.getElementById('selectedDayHeading');
+            const capText = document.getElementById('selectedDayCapacityText');
+            const btnTwo = document.getElementById('btnToggleTwoGroups');
+            const btnBlock = document.getElementById('btnToggleBlockDay');
+            const listEl = document.getElementById('selectedDayCarsList');
+            if (!heading || !capText || !btnTwo || !btnBlock || !listEl) return;
+
+            const cfg = getDayConfig(selectedAgendaDate);
+            const dayCars = getBookingsForDate(selectedAgendaDate);
+
+            heading.textContent = formatDateHuman(selectedAgendaDate);
+            if (cfg.blocked) {
+                capText.textContent = "Día bloqueado · 0 carros disponibles";
+            } else {
+                const libres = Math.max(0, cfg.maxGroups - dayCars.length);
+                capText.textContent = `Capacidad: ${cfg.maxGroups} ${cfg.maxGroups === 2 ? 'grupos (2 carros en paralelo)' : 'grupo (1 carro/día)'} · ${libres} cupo${libres === 1 ? '' : 's'} libre${libres === 1 ? '' : 's'}`;
+            }
+
+            btnTwo.innerHTML = cfg.maxGroups === 2
+                ? '<i class="fa-solid fa-layer-group mr-1"></i>Volver a 1 Grupo'
+                : '<i class="fa-solid fa-layer-group mr-1"></i>2 Grupos (2 Carros)';
+
+            btnBlock.innerHTML = cfg.blocked
+                ? '<i class="fa-solid fa-lock-open mr-1"></i>Desbloquear'
+                : '<i class="fa-solid fa-ban mr-1"></i>Bloquear Día';
+
+            if (dayCars.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-brand_bg/60 border border-dashed border-brand_border rounded-2xl p-6 text-center text-xs text-brand_muted">
+                        No hay carros programados para este día.
+                    </div>`;
+                return;
+            }
+
+            listEl.innerHTML = '';
+            dayCars.forEach((carItem) => {
+                const st = carItem.status || 'Pendiente';
+                const badgeClass = st === 'Confirmado' || st === 'Ingresado'
+                    ? 'bg-brand_green/15 text-brand_green border-brand_green/30'
+                    : 'bg-brand_gold/15 text-brand_gold border-brand_gold/30';
+
+                const row = document.createElement('button');
+                row.type = "button";
+                row.onclick = () => openCarDetailModal(carItem.id);
+                row.className = "w-full text-left bg-brand_bg hover:bg-brand_surface_alt border border-brand_border hover:border-brand_gold/40 rounded-2xl p-4 transition flex items-center justify-between gap-3";
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-black text-white uppercase truncate">${carItem.car || 'Vehículo'}</span>
+                            ${carItem.year ? `<span class="text-[10px] font-mono text-brand_muted">(${carItem.year})</span>` : ''}
+                            <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded border ${badgeClass}">${st}</span>
+                        </div>
+                        <p class="text-[11px] text-brand_gold font-semibold mt-0.5 truncate">${carItem.service || 'Servicio'} · ${carItem.group || 'Grupo 1'}</p>
+                        <p class="text-[10px] text-brand_muted truncate mt-0.5">Cliente: ${carItem.name || '-'} · Placa: ${(carItem.plate || 'S/P').toUpperCase()}</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-brand_muted shrink-0"></i>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        function renderPendingAgendaRequests() {
+            const listEl = document.getElementById('pendingAgendaRequestsList');
+            const countText = document.getElementById('pendingRequestsCountText');
+            const navBadge = document.getElementById('pendingAgendaBadge');
+            if (!listEl) return;
+
+            const pending = allBookingsCache.filter((b) => (b.status || 'Pendiente') === 'Pendiente');
+
+            if (countText) countText.textContent = String(pending.length);
+            if (navBadge) {
+                if (pending.length > 0) {
+                    navBadge.textContent = String(pending.length);
+                    navBadge.classList.remove('hidden');
+                } else {
+                    navBadge.classList.add('hidden');
+                }
+            }
+
+            if (pending.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-brand_muted text-center py-4">No hay solicitudes pendientes por aprobar.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = '';
+            pending.forEach((reqItem) => {
+                const card = document.createElement('div');
+                card.className = "bg-brand_bg border border-brand_border rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                card.innerHTML = `
+                    <div class="min-w-0 cursor-pointer" onclick="openCarDetailModal('${reqItem.id}')">
+                        <div class="text-xs font-black text-white uppercase truncate">${reqItem.car || 'Vehículo'} ${reqItem.year ? `(${reqItem.year})` : ''}</div>
+                        <div class="text-[11px] text-brand_gold font-semibold truncate">${reqItem.service || 'Servicio'} · ${reqItem.date || '-'}</div>
+                        <div class="text-[10px] text-brand_muted truncate">${reqItem.name || '-'} · ${reqItem.phone || ''}</div>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="approveBookingStatus('${reqItem.id}', 'Confirmado')" class="bg-brand_gold hover:bg-brand_gold_hover text-brand_bg font-black text-[9px] uppercase tracking-wider px-3 py-2 rounded-xl transition">
+                            Aprobar
+                        </button>
+                        <button onclick="approveBookingStatus('${reqItem.id}', 'Cancelado')" class="bg-brand_red/10 hover:bg-brand_red text-brand_red hover:text-white border border-brand_red/30 font-bold text-[9px] uppercase tracking-wider px-3 py-2 rounded-xl transition">
+                            Rechazar
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        window.approveBookingStatus = async function(id, nextStatus) {
+            if (!id) return;
+            await updateDoc(doc(db, "bookings", id), { status: nextStatus });
+        };
+
+        // ==========================================
+        // MODAL DETALLE / EDICIÓN / ELIMINACIÓN
+        // ==========================================
+       window.openCarDetailModal = function(id) {
+            const item = allBookingsCache.find((b) => b.id === id);
+            if (!item) return;
+
+            currentDetailBookingId = id;
+            cancelEditBookingInModal();
+
+            const st = item.status || 'Pendiente';
+            const badge = document.getElementById('detailStatusBadge');
+            badge.textContent = st;
+            badge.className = st === 'Confirmado' || st === 'Ingresado'
+                ? "text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_green/15 text-brand_green border border-brand_green/30 inline-block mb-2"
+                : st === 'Cancelado'
+                    ? "text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_red/15 text-brand_red border border-brand_red/30 inline-block mb-2"
+                    : "text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_gold/15 text-brand_gold border border-brand_gold/30 inline-block mb-2";
+
+            document.getElementById('detailCarTitle').textContent = item.car || 'Vehículo';
+            document.getElementById('detailSubtitle').textContent = `${item.date || '-'} · ${item.group || 'Grupo 1'}`;
+            document.getElementById('detailClientName').textContent = item.name || '-';
+            document.getElementById('detailClientId').textContent = `ID: ${item.clientId || 'NUEVO'}`;
+            document.getElementById('detailPhone').textContent = item.phone || '-';
+            document.getElementById('detailEmail').textContent = item.email || 'No registrado';
+            document.getElementById('detailModelYear').textContent = `${item.car || '-'} · Año: ${item.year || 'N/A'}`;
+            document.getElementById('detailPlate').textContent = `Placa: ${(item.plate || 'S/P').toUpperCase()}`;
+            document.getElementById('detailService').textContent = item.service || '-';
+            document.getElementById('detailGroup').textContent = item.group || 'Grupo 1';
+            document.getElementById('detailAddress').textContent = item.address || 'No registrada';
+            document.getElementById('detailNotes').textContent = item.notes || 'Sin notas adicionales.';
+
+            const actionsBox = document.getElementById('detailApprovalActions');
+            actionsBox.innerHTML = '';
+
+            if (st === 'Pendiente') {
+                actionsBox.innerHTML = `
+                    <button onclick="approveBookingStatus('${id}', 'Confirmado'); closeCarDetailModal();" class="flex-1 bg-brand_gold hover:bg-brand_gold_hover text-brand_bg font-black text-[10px] tracking-widest uppercase py-3 rounded-xl transition">
+                        <i class="fa-solid fa-check mr-1.5"></i>Aceptar Cita
+                    </button>
+                    <button onclick="approveBookingStatus('${id}', 'Cancelado'); closeCarDetailModal();" class="bg-brand_red/15 hover:bg-brand_red text-brand_red hover:text-white border border-brand_red/30 font-bold text-[10px] tracking-widest uppercase px-4 py-3 rounded-xl transition">
+                        Rechazar
+                    </button>
+                `;
+            } else if (st === 'Confirmado') {
+                actionsBox.innerHTML = `
+                    <button onclick="approveBookingStatus('${id}', 'Cancelado'); closeCarDetailModal();" class="flex-1 bg-brand_red/15 hover:bg-brand_red text-brand_red hover:text-white border border-brand_red/30 font-bold text-[10px] tracking-widest uppercase py-3 rounded-xl transition">
+                        <i class="fa-solid fa-ban mr-1.5"></i>Cancelar Cita
+                    </button>
+                `;
+            } else if (st === 'Cancelado') {
+                actionsBox.innerHTML = `
+                    <button onclick="approveBookingStatus('${id}', 'Pendiente'); closeCarDetailModal();" class="flex-1 bg-white/5 hover:bg-white/10 text-brand_gold border border-white/10 font-black text-[10px] tracking-widest uppercase py-3 rounded-xl transition">
+                        <i class="fa-solid fa-rotate-left mr-1.5"></i>Reabrir Cita
+                    </button>
+                `;
+            }
+
+            document.getElementById('carDetailModal').classList.remove('hidden');
+        };
+
+        window.closeCarDetailModal = function() {
+            currentDetailBookingId = null;
+            document.getElementById('carDetailModal').classList.add('hidden');
+        };
+
+        window.openEditBookingInModal = function() {
+            const item = allBookingsCache.find((b) => b.id === currentDetailBookingId);
+            if (!item) return;
+
+            document.getElementById('editBookingId').value = item.id;
+            document.getElementById('editBookingName').value = item.name || '';
+            document.getElementById('editBookingPhone').value = item.phone || '';
+            document.getElementById('editBookingCar').value = item.car || '';
+            document.getElementById('editBookingYear').value = item.year || '';
+            document.getElementById('editBookingPlate').value = item.plate || '';
+            document.getElementById('editBookingService').value = item.service || '';
+            document.getElementById('editBookingDate').value = String(item.date || '').slice(0, 10);
+            document.getElementById('editBookingGroup').value = item.group || 'Grupo 1';
+            document.getElementById('editBookingAddress').value = item.address || '';
+            document.getElementById('editBookingNotes').value = item.notes || '';
+
+            document.getElementById('detailViewSection').classList.add('hidden');
+            document.getElementById('detailEditSection').classList.remove('hidden');
+        };
+
+       window.cancelEditBookingInModal = function() {
+            document.getElementById('detailEditSection').classList.add('hidden');
+            document.getElementById('detailViewSection').classList.remove('hidden');
+        };
+
+        window.saveEditedBooking = async function() {
+            const id = document.getElementById('editBookingId').value;
+            if (!id) return;
+
+            const addressEl = document.getElementById('editBookingAddress');
+            const updatedPayload = {
+                name: document.getElementById('editBookingName').value.trim(),
+                phone: document.getElementById('editBookingPhone').value.trim(),
+                car: document.getElementById('editBookingCar').value.trim(),
+                year: document.getElementById('editBookingYear').value.trim(),
+                plate: document.getElementById('editBookingPlate').value.trim().toUpperCase(),
+                service: document.getElementById('editBookingService').value.trim(),
+                date: document.getElementById('editBookingDate').value,
+                group: document.getElementById('editBookingGroup').value,
+                address: addressEl ? addressEl.value.trim() : '',
+                notes: document.getElementById('editBookingNotes').value.trim()
+            };
+
+            if (!updatedPayload.name || !updatedPayload.car || !updatedPayload.service || !updatedPayload.date) {
+                showToast("Completa cliente, vehículo, servicio y fecha.", "error");
+                return;
+            }
+
+            try {
+                await updateDoc(doc(db, "bookings", id), updatedPayload);
+                closeCarDetailModal();
+                showToast("Cambios guardados en la agenda.", "success");
+            } catch (error) {
+                console.error("Error al guardar cambios: ", error);
+                showToast("No se pudieron guardar los cambios.", "error");
+            }
+        };
+
+        window.deleteBookingFromModal = async function() {
+            if (!currentDetailBookingId) return;
+            const ok = await openConfirmModal({
+                title: 'Eliminar Registro',
+                message: '¿Eliminar este registro de forma permanente?',
+                confirmText: 'Eliminar'
+            });
+            if (!ok) return;
+            const idToDelete = currentDetailBookingId;
+            closeCarDetailModal();
+            await deleteDoc(doc(db, "bookings", idToDelete));
+            showToast('Registro eliminado de forma permanente.', 'success');
+        };
+
+       // ==========================================
+        // AGREGAR CARRO MANUALMENTE EN AGENDA
+        // ==========================================
+        window.openAddCarAgendaModal = function(presetDate) {
+            const targetDate = presetDate || selectedAgendaDate || getLocalTodayISO();
+            document.getElementById('newAgendaDate').value = targetDate;
+
+            const cfg = getDayConfig(targetDate);
+            const dayCars = getBookingsForDate(targetDate);
+            const group1Used = dayCars.some((c) => (c.group || 'Grupo 1') === 'Grupo 1');
+            document.getElementById('newAgendaGroup').value = (cfg.maxGroups === 2 && group1Used) ? 'Grupo 2' : 'Grupo 1';
+
+            document.getElementById('newAgendaName').value = '';
+            document.getElementById('newAgendaPhone').value = '';
+            document.getElementById('newAgendaCar').value = '';
+            document.getElementById('newAgendaYear').value = '';
+            document.getElementById('newAgendaPlate').value = '';
+            document.getElementById('newAgendaService').value = '';
+            document.getElementById('newAgendaEmail').value = '';
+            document.getElementById('newAgendaStatus').value = 'Confirmado';
+            const addressInput = document.getElementById('newAgendaAddress');
+            if (addressInput) addressInput.value = '';
+            document.getElementById('newAgendaNotes').value = '';
+
+            document.getElementById('addCarAgendaModal').classList.remove('hidden');
+        };
+
+        window.closeAddCarAgendaModal = function() {
+            document.getElementById('addCarAgendaModal').classList.add('hidden');
+        };
+
+      window.saveNewAgendaCar = async function() {
+            const dateVal = document.getElementById('newAgendaDate').value;
+            const groupVal = document.getElementById('newAgendaGroup').value || 'Grupo 1';
+            const nameVal = document.getElementById('newAgendaName').value.trim();
+            const phoneVal = document.getElementById('newAgendaPhone').value.trim();
+            const carVal = document.getElementById('newAgendaCar').value.trim();
+            const yearVal = document.getElementById('newAgendaYear').value.trim();
+            const plateVal = document.getElementById('newAgendaPlate').value.trim().toUpperCase();
+            const serviceVal = document.getElementById('newAgendaService').value.trim();
+            const emailVal = document.getElementById('newAgendaEmail').value.trim();
+            const statusVal = document.getElementById('newAgendaStatus').value || 'Confirmado';
+            const addressEl = document.getElementById('newAgendaAddress');
+            const addressVal = addressEl ? addressEl.value.trim() : '';
+            const notesVal = document.getElementById('newAgendaNotes').value.trim();
+
+            if (!dateVal || !nameVal || !phoneVal || !carVal || !serviceVal) {
+                showToast("Completa fecha, nombre, teléfono, vehículo y servicio.", "error");
+                return;
+            }
+
+            try {
+                // Si el admin agenda 2 carros el mismo día, aseguramos que el día tenga al menos 2 grupos configurados
+                const existingDayCars = getBookingsForDate(dateVal);
+                const currentCfg = getDayConfig(dateVal);
+                if (existingDayCars.length + 1 > currentCfg.maxGroups) {
+                    await set(ref(rtdb, `pro_detailing_day_capacity/${dateVal}`), {
+                        maxGroups: Math.max(2, existingDayCars.length + 1),
+                        blocked: false
+                    });
+                }
+
+                await addDoc(collection(db, "bookings"), {
+                    name: nameVal,
+                    phone: phoneVal,
+                    car: carVal,
+                    year: yearVal,
+                    plate: plateVal || "S/P",
+                    service: serviceVal,
+                    email: emailVal,
+                    date: dateVal,
+                    time: "Por Día",
+                    group: groupVal,
+                    address: addressVal,
+                    notes: notesVal,
+                    status: statusVal,
+                    timestamp: Date.now()
+                });
+
+                selectedAgendaDate = dateVal;
+                const [y, m] = dateVal.split('-').map(Number);
+                agendaViewYear = y;
+                agendaViewMonth = m - 1;
+
+                closeAddCarAgendaModal();
+                showToast("Vehículo agregado a la agenda.", "success");
+            } catch (error) {
+                console.error("Error al agregar carro: ", error);
+                showToast("No se pudo agregar el vehículo.", "error");
+            }
+        };
+
+        // ==========================================
+        // FINALIZACIÓN / ENTREGA (EXISTENTE)
+        // ==========================================
         window.openCompletionModal = function(id) {
             document.getElementById('modalBookingId').value = id;
             const now = new Date();
@@ -242,8 +1092,8 @@
             const deliveryDate = document.getElementById('modalDeliveryDate').value;
             const deliveryTime = document.getElementById('modalDeliveryTime').value;
 
-            if(!deliveryDate || !deliveryTime) {
-                alert("Por favor, ingrese una fecha y hora de entrega válidas.");
+            if (!deliveryDate || !deliveryTime) {
+                showToast("Ingresa una fecha y hora de entrega válidas.", "error");
                 return;
             }
 
@@ -255,37 +1105,27 @@
                     finishedTimestamp: Date.now()
                 });
                 closeCompletionModal();
+                showToast("Servicio marcado como entregado.", "success");
             } catch (error) {
                 console.error("Error al finalizar el servicio: ", error);
+                showToast("No se pudo registrar la entrega.", "error");
             }
         };
 
-        window.selectChatSession = function(id) {
-            selectedClientId = id;
-            if (allChatsCache[id]) {
-                readMessagesCount[id] = allChatsCache[id].length;
-                localStorage.setItem('pro_detailing_read_counts', JSON.stringify(readMessagesCount));
-            }
-            if (id.includes('-')) {
-                const parts = id.split('-');
-                document.getElementById('activeChatHeader').innerText = `${parts[0]} (ID: ${parts[1]})`;
-            } else {
-                document.getElementById('activeChatHeader').innerText = id;
-            }
-            renderChatMessages();
-            renderChatSessions();
-            updateGlobalNotificationBadge();
-        };
-
+        // ==========================================
+        // FIRESTORE BOOKINGS LISTENER
+        // ==========================================
         const bookingsQ = query(collection(db, "bookings"), orderBy("timestamp", "desc"));
         onSnapshot(bookingsQ, (snapshot) => {
             activeBookings = [];
             historicalBookings = [];
+            allBookingsCache = [];
 
             snapshot.forEach((docSnap) => {
                 const book = docSnap.data();
                 const docId = docSnap.id;
                 const record = { id: docId, ...book };
+                allBookingsCache.push(record);
 
                 if (book.status === 'Entregado') {
                     historicalBookings.push(record);
@@ -296,9 +1136,10 @@
 
             renderActiveBookings();
             renderHistoryBookings(historicalBookings);
+            renderAgendaView();
         });
 
-        function renderActiveBookings() {
+       function renderActiveBookings() {
             const container = document.getElementById('bookingsContainer');
             if (!container) return;
 
@@ -318,35 +1159,33 @@
                 let actionButtons = '';
 
                 if (book.status === 'Confirmado') {
-                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_gold/10 text-brand_gold border border-brand_gold/20">Confirmado</span>`;
+                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_green/10 text-brand_green border border-brand_green/20">Aceptado</span>`;
                     actionButtons = `
-                        <button data-id="${book.id}" data-status="Ingresado" class="status-btn w-full bg-brand_blue/20 hover:bg-brand_blue text-brand_blue hover:text-white border border-brand_blue/30 hover:border-transparent font-black text-[10px] tracking-[0.2em] uppercase py-3 rounded-xl transition-all duration-300">
-                            <i class="fa-solid fa-arrow-login-to-app mr-1.5"></i> Registrar Ingreso
-                        </button>
-                    `;
-                } else if (book.status === 'Ingresado') {
-                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_blue/10 text-brand_blue border border-brand_blue/20">En Taller</span>`;
-                    actionButtons = `
-                        <button onclick="openCompletionModal('${book.id}')" class="w-full bg-brand_gold hover:bg-brand_gold_hover text-brand_bg font-black text-[10px] tracking-[0.2em] uppercase py-3 rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.15)]">
-                            <i class="fa-solid fa-flag-checkered mr-1.5"></i> Finalizar Servicio
-                        </button>
+                        <button data-id="${book.id}" data-status="Cancelado" class="status-btn flex-1 bg-brand_red/10 hover:bg-brand_red text-brand_red hover:text-white border border-brand_red/30 font-bold text-[10px] tracking-[0.15em] uppercase py-3 rounded-xl transition-all duration-300">Cancelar</button>
+                        <button data-id="${book.id}" class="delete-active-btn border border-white/10 hover:border-brand_red/40 hover:bg-brand_red/15 text-brand_muted hover:text-brand_red font-bold text-[10px] tracking-[0.15em] uppercase px-4 py-3 rounded-xl transition-all duration-300" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                     `;
                 } else if (book.status === 'Cancelado') {
-                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-[#FF453A]/10 text-[#FF453A] border border-[#FF453A]/20">Declinado</span>`;
+                    statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-[#FF453A]/10 text-[#FF453A] border border-[#FF453A]/20">Cancelado / Rechazado</span>`;
                     actionButtons = `
-                        <button data-id="${book.id}" data-status="Pendiente" class="status-btn w-full border border-white/[0.06] hover:border-brand_gold/30 hover:bg-brand_gold/10 text-brand_muted hover:text-brand_gold font-bold text-[10px] tracking-[0.2em] uppercase py-3 rounded-xl transition-all duration-300">Reabrir Evaluación</button>
+                        <button data-id="${book.id}" data-status="Pendiente" class="status-btn flex-1 border border-white/[0.06] hover:border-brand_gold/30 hover:bg-brand_gold/10 text-brand_muted hover:text-brand_gold font-bold text-[10px] tracking-[0.15em] uppercase py-3 rounded-xl transition-all duration-300">Reabrir</button>
+                        <button data-id="${book.id}" class="delete-active-btn border border-brand_red/30 bg-brand_red/10 hover:bg-brand_red text-brand_red hover:text-white font-bold text-[10px] tracking-[0.15em] uppercase px-4 py-3 rounded-xl transition-all duration-300" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                     `;
                 } else {
                     statusBadge = `<span class="text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-md bg-brand_text/5 text-brand_muted border border-white/5">Pendiente</span>`;
                     actionButtons = `
-                        <button data-id="${book.id}" data-status="Confirmado" class="status-btn flex-1 bg-brand_gold/10 hover:bg-brand_gold text-brand_gold hover:text-brand_bg border border-brand_gold/30 hover:border-transparent font-black text-[10px] tracking-[0.2em] uppercase py-3 rounded-xl transition-all duration-300">Aprobar</button>
-                        <button data-id="${book.id}" data-status="Cancelado" class="status-btn border border-white/[0.06] hover:border-brand_red/30 hover:bg-brand_red/10 text-brand_muted hover:text-brand_red font-bold text-[10px] tracking-[0.2em] uppercase px-4 py-3 rounded-xl transition-all duration-300">Rechazar</button>
+                        <button data-id="${book.id}" data-status="Confirmado" class="status-btn flex-1 bg-brand_gold/10 hover:bg-brand_gold text-brand_gold hover:text-brand_bg border border-brand_gold/30 hover:border-transparent font-black text-[10px] tracking-[0.15em] uppercase py-3 rounded-xl transition-all duration-300">Aceptar</button>
+                        <button data-id="${book.id}" data-status="Cancelado" class="status-btn border border-white/[0.06] hover:border-brand_red/30 hover:bg-brand_red/10 text-brand_muted hover:text-brand_red font-bold text-[10px] tracking-[0.15em] uppercase px-3.5 py-3 rounded-xl transition-all duration-300">Rechazar</button>
+                        <button data-id="${book.id}" class="delete-active-btn border border-white/10 hover:border-brand_red/40 hover:bg-brand_red/15 text-brand_muted hover:text-brand_red font-bold text-[10px] tracking-[0.15em] uppercase px-3.5 py-3 rounded-xl transition-all duration-300" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                     `;
                 }
 
                 const displayId = book.clientId || "NUEVO";
                 const displayEmail = book.email || "No registrado";
-                const displayPlate = book.plate || "S/P"; 
+                const displayPlate = book.plate || "S/P";
+                const displayYear = book.year ? ` (${book.year})` : "";
+                const displayGroup = book.group ? ` · ${book.group}` : "";
+                const displayAddress = book.address || "No registrada";
+
 
                 card.className = "relative bg-gradient-to-b from-[#16161a] to-[#0d0d0f] border border-white/[0.04] hover:border-brand_gold/30 rounded-3xl p-6 flex flex-col justify-between space-y-5 transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)] group overflow-hidden";
                 card.innerHTML = `
@@ -374,7 +1213,7 @@
                                 <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Especificaciones</span>
                                 <h5 class="font-black text-sm text-brand_text tracking-tight uppercase group-hover:text-brand_gold transition-colors duration-300 flex items-center truncate">
                                     <i class="fa-solid fa-car text-xs mr-2 text-brand_gold shrink-0"></i>
-                                    <span class="truncate">${book.car}</span>
+                                    <span class="truncate">${book.car}${displayYear}</span>
                                 </h5>
                             </div>
                             <div class="text-right shrink-0">
@@ -388,8 +1227,16 @@
                         <div class="pt-2">
                             <div class="inline-flex items-center space-x-2 bg-brand_gold/[0.06] border border-brand_gold/20 px-3 py-1 rounded-md w-full sm:w-auto">
                                 <span class="w-1.5 h-1.5 bg-brand_gold rounded-full shadow-[0_0_6px_#D4AF37] shrink-0"></span>
-                                <span class="text-[9px] text-brand_gold font-black tracking-widest uppercase truncate">${book.service}</span>
+                                <span class="text-[9px] text-brand_gold font-black tracking-widest uppercase truncate">${book.service}${displayGroup}</span>
                             </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/[0.03] space-y-1">
+                            <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Dirección / Ubicación</span>
+                            <p class="text-xs text-brand_text/90 font-semibold truncate flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-[10px] text-brand_gold shrink-0"></i>
+                                <span class="truncate">${displayAddress}</span>
+                            </p>
                         </div>
 
                         <div class="pt-3 border-t border-white/[0.03] flex justify-between items-center">
@@ -398,7 +1245,7 @@
                                 <div class="flex items-center space-x-2 text-brand_text/90 font-mono text-xs font-bold">
                                     <i class="fa-regular fa-calendar text-brand_gold/70"></i><span>${book.date}</span>
                                     <span class="text-brand_border">|</span>
-                                    <i class="fa-regular fa-clock text-brand_gold/70"></i><span>${book.time}</span>
+                                    <i class="fa-regular fa-clock text-brand_gold/70"></i><span>${book.time || 'Por Día'}</span>
                                 </div>
                             </div>
                             <div class="flex flex-col items-end space-y-1">
@@ -408,151 +1255,179 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-3 pt-1 relative z-10">
+                    <div class="flex gap-2.5 pt-1 relative z-10">
                         ${actionButtons}
                     </div>
                 `;
                 container.appendChild(card);
             });
 
-            document.querySelectorAll('.status-btn').forEach(btn => {
+          document.querySelectorAll('.status-btn').forEach(btn => {
                 btn.onclick = async (e) => {
                     const id = e.currentTarget.getAttribute('data-id');
                     const newStatus = e.currentTarget.getAttribute('data-status');
+                    if (!id || !newStatus) return;
                     await updateDoc(doc(db, "bookings", id), { status: newStatus });
+                };
+            });
+
+            document.querySelectorAll('.delete-active-btn').forEach(btn => {
+                btn.onclick = async (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    if (!id) return;
+                    const ok = await openConfirmModal({
+                        title: 'Eliminar Registro',
+                        message: '¿Seguro que deseas eliminar este registro?',
+                        confirmText: 'Eliminar'
+                    });
+                    if (!ok) return;
+                    await deleteDoc(doc(db, "bookings", id));
+                    showToast('Registro eliminado.', 'success');
                 };
             });
         }
 
-        // RENDERIZAR HISTORIAL DE TRABAJOS FINALIZADOS (Agrupados inteligentemente por placa de vehículo)
+
+
+        // RENDERIZAR HISTORIAL DE TRABAJOS FINALIZADOS (EXISTENTE)
         function renderHistoryBookings(items) {
-            const container = document.getElementById('historyContainer');
-            if(!container) return;
+    const container = document.getElementById('historyContainer');
+    if (!container) return;
 
-            if (items.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full bg-[#121214] border border-dashed border-[#242427] rounded-3xl p-12 text-center text-brand_muted my-auto">
-                        <i class="fa-solid fa-clock-rotate-left text-3xl mb-4 text-brand_gold/30"></i>
-                        <p class="text-[10px] font-black tracking-widest uppercase">No se encontraron registros de historial</p>
-                    </div>`;
-                return;
-            }
+    if (items.length === 0) {
+        container.innerHTML = `
+            <div class="col-span-full bg-[#121214] border border-dashed border-[#242427] rounded-3xl p-12 text-center text-brand_muted my-auto">
+                <i class="fa-solid fa-clock-rotate-left text-3xl mb-4 text-brand_gold/30"></i>
+                <p class="text-[10px] font-black tracking-widest uppercase">No se encontraron registros de historial</p>
+            </div>`;
+        return;
+    }
 
-            // Agrupar los servicios en un objeto usando la placa como clave única
-            const groupedByPlate = {};
-            items.forEach((book) => {
-                const plate = (book.plate || "S/P").trim().toUpperCase();
-                if (!groupedByPlate[plate]) {
-                    groupedByPlate[plate] = {
-                        plate: plate,
-                        car: book.car,
-                        clientId: book.clientId || "NUEVO",
-                        name: book.name,
-                        email: book.email || "No registrado",
-                        phone: book.phone,
-                        servicesList: []
-                    };
-                }
-                groupedByPlate[plate].servicesList.push({
-                    service: book.service,
-                    entryDate: book.date,
-                    deliveryDate: book.deliveryDate,
-                    deliveryTime: book.deliveryTime,
-                    finishedTimestamp: book.finishedTimestamp || 0
-                });
-            });
+    const groupedByPlate = {};
+    items.forEach((book) => {
+        const plate = (book.plate || "S/P").trim().toUpperCase();
+        if (!groupedByPlate[plate]) {
+            groupedByPlate[plate] = {
+                plate: plate,
+                car: book.car,
+                clientId: book.clientId || "NUEVO",
+                name: book.name,
+                email: book.email || "No registrado",
+                phone: book.phone,
+                servicesList: []
+            };
+        }
+        groupedByPlate[plate].servicesList.push({
+            id: book.id,
+            service: book.service,
+            entryDate: book.date,
+            deliveryDate: book.deliveryDate,
+            deliveryTime: book.deliveryTime,
+            finishedTimestamp: book.finishedTimestamp || 0
+        });
+    });
 
-            // Convertir el objeto a un arreglo y ordenar las visitas de cada auto cronológicamente (más recientes arriba)
-            const groupedArray = Object.values(groupedByPlate);
-            groupedArray.forEach(group => {
-                group.servicesList.sort((a, b) => b.finishedTimestamp - a.finishedTimestamp);
-            });
+    const groupedArray = Object.values(groupedByPlate);
+    groupedArray.forEach(group => {
+        group.servicesList.sort((a, b) => b.finishedTimestamp - a.finishedTimestamp);
+    });
 
-            container.innerHTML = '';
-            groupedArray.forEach((group) => {
-                const card = document.createElement('div');
-                card.className = "bg-gradient-to-b from-[#16161a] to-[#0d0d0f] border border-white/[0.03] hover:border-brand_gold/20 rounded-3xl p-6 flex flex-col justify-between space-y-6 relative overflow-hidden transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)]";
-                
-                // Generar los HTML de cada visita para la línea de tiempo cronológica
-                let visitsHTML = '';
-                group.servicesList.forEach((visit, index) => {
-                    visitsHTML += `
-                        <div class="relative pl-6 pb-4 last:pb-0">
-                            ${index !== group.servicesList.length - 1 ? '<div class="absolute left-[7px] top-4 bottom-0 w-[1px] bg-brand_border"></div>' : ''}
-                            
-                            <div class="absolute left-1 top-1.5 w-2.5 h-2.5 rounded-full bg-brand_green border-2 border-brand_bg"></div>
-                            
-                            <div class="space-y-1.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[10px] text-brand_text font-bold tracking-wide uppercase truncate max-w-[70%]">${visit.service}</span>
-                                    <span class="text-[8px] font-black tracking-widest text-brand_green uppercase bg-brand_green/10 px-2 py-0.5 rounded">Completado</span>
-                                </div>
-                                <div class="grid grid-cols-2 gap-2 text-[9px] font-mono text-brand_muted">
-                                    <div>
-                                        <span class="block text-[7px] text-brand_muted/50 uppercase tracking-widest font-bold">Ingreso</span>
-                                        <i class="fa-regular fa-calendar-plus text-[8px] mr-1"></i>${visit.entryDate}
-                                    </div>
-                                    <div class="text-right">
-                                        <span class="block text-[7px] text-brand_muted/50 uppercase tracking-widest font-bold">Entregado</span>
-                                        <i class="fa-regular fa-calendar-check text-[8px] mr-1 text-brand_green"></i>${visit.deliveryDate} | ${visit.deliveryTime}
-                                    </div>
-                                </div>
+    container.innerHTML = '';
+    groupedArray.forEach((group) => {
+        const card = document.createElement('div');
+        card.className = "bg-gradient-to-b from-[#16161a] to-[#0d0d0f] border border-white/[0.03] hover:border-brand_gold/20 rounded-3xl p-6 flex flex-col justify-between space-y-6 relative overflow-hidden transition-all duration-300 shadow-[0_15px_35px_rgba(0,0,0,0.4)]";
+
+        let visitsHTML = '';
+        group.servicesList.forEach((visit, index) => {
+            visitsHTML += `
+                <div class="relative pl-6 pb-4 last:pb-0">
+                    ${index !== group.servicesList.length - 1 ? '<div class="absolute left-[7px] top-4 bottom-0 w-[1px] bg-brand_border"></div>' : ''}
+                    <div class="absolute left-1 top-1.5 w-2.5 h-2.5 rounded-full bg-brand_green border-2 border-brand_bg"></div>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] text-brand_text font-bold tracking-wide uppercase truncate max-w-[60%]">${visit.service}</span>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-[8px] font-black tracking-widest text-brand_green uppercase bg-brand_green/10 px-2 py-0.5 rounded">Completado</span>
+                                <button type="button" onclick="deleteHistoryRecord('${visit.id}')" title="Eliminar este servicio"
+                                        class="w-6 h-6 rounded-lg bg-brand_red/10 hover:bg-brand_red text-brand_red hover:text-white border border-brand_red/25 flex items-center justify-center transition text-[10px]">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
                             </div>
                         </div>
-                    `;
-                });
-
-                card.innerHTML = `
-                    <div class="space-y-5">
-                        <div class="flex justify-between items-start gap-4">
-                            <div class="space-y-0.5 truncate max-w-[65%]">
-                                <div class="flex items-center space-x-2">
-                                    <span class="text-[8px] uppercase tracking-[0.2em] text-brand_gold font-black bg-brand_gold/10 px-1.5 py-0.5 rounded shrink-0">${group.clientId}</span>
-                                    <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold truncate">${group.email}</span>
-                                </div>
-                                <h4 class="text-brand_text font-black text-base tracking-wide uppercase mt-1 flex items-center truncate">
-                                    <i class="fa-regular fa-user text-xs mr-2 text-brand_gold/80 shrink-0"></i>
-                                    <span class="truncate">${group.name}</span>
-                                </h4>
+                        <div class="grid grid-cols-2 gap-2 text-[9px] font-mono text-brand_muted">
+                            <div>
+                                <span class="block text-[7px] text-brand_muted/50 uppercase tracking-widest font-bold">Ingreso</span>
+                                <i class="fa-regular fa-calendar-plus text-[8px] mr-1"></i>${visit.entryDate}
                             </div>
-                            <div class="text-right space-y-0.5 shrink-0">
-                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Contacto</span>
-                                <span class="text-brand_muted font-mono text-xs block font-bold">${group.phone}</span>
-                            </div>
-                        </div>
-
-                        <div class="pt-3.5 border-t border-white/[0.03] flex justify-between items-center gap-2">
-                            <div class="space-y-0.5 max-w-[65%]">
-                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Especificaciones</span>
-                                <h5 class="font-bold text-sm text-brand_text tracking-tight uppercase flex items-center truncate">
-                                    <i class="fa-solid fa-car text-xs mr-2 text-brand_gold shrink-0"></i>
-                                    <span class="truncate">${group.car}</span>
-                                </h5>
-                            </div>
-                            <div class="text-right shrink-0">
-                                <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block mb-1">Placas</span>
-                                <span class="font-mono text-xs font-black tracking-wider text-brand_text bg-white/5 border border-white/10 rounded px-2.5 py-1 uppercase shadow-inner">
-                                    ${group.plate}
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 border-t border-white/[0.03]">
-                            <span class="text-[8px] uppercase tracking-[0.2em] text-brand_gold font-black block mb-3.5"><i class="fa-solid fa-folder-open mr-1"></i> Expediente Histórico (${group.servicesList.length})</span>
-                            <div class="space-y-4">
-                                ${visitsHTML}
+                            <div class="text-right">
+                                <span class="block text-[7px] text-brand_muted/50 uppercase tracking-widest font-bold">Entregado</span>
+                                <i class="fa-regular fa-calendar-check text-[8px] mr-1 text-brand_green"></i>${visit.deliveryDate} | ${visit.deliveryTime}
                             </div>
                         </div>
                     </div>
-                `;
-                container.appendChild(card);
-            });
-        }
+                </div>
+            `;
+        });
 
-        // CONTROLADOR DE BÚSQUEDA MULTIPARAMÉTRICA
+        const allIdsAttr = encodeURIComponent(JSON.stringify(group.servicesList.map(v => v.id)));
+
+        card.innerHTML = `
+            <div class="space-y-5">
+                <div class="flex justify-between items-start gap-3">
+                    <div class="space-y-0.5 truncate max-w-[60%]">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[8px] uppercase tracking-[0.2em] text-brand_gold font-black bg-brand_gold/10 px-1.5 py-0.5 rounded shrink-0">${group.clientId}</span>
+                            <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold truncate">${group.email}</span>
+                        </div>
+                        <h4 class="text-brand_text font-black text-base tracking-wide uppercase mt-1 flex items-center truncate">
+                            <i class="fa-regular fa-user text-xs mr-2 text-brand_gold/80 shrink-0"></i>
+                            <span class="truncate">${group.name}</span>
+                        </h4>
+                    </div>
+                    <div class="flex items-start gap-2.5 shrink-0">
+                        <div class="text-right space-y-0.5">
+                            <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Contacto</span>
+                            <span class="text-brand_muted font-mono text-xs block font-bold">${group.phone}</span>
+                        </div>
+                        <button type="button" onclick="deleteHistoryGroup('${allIdsAttr}')" title="Eliminar todo el expediente"
+                                class="w-7 h-7 rounded-xl bg-white/5 hover:bg-brand_red text-brand_muted hover:text-white border border-white/10 hover:border-brand_red/40 flex items-center justify-center transition text-xs">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3.5 border-t border-white/[0.03] flex justify-between items-center gap-2">
+                    <div class="space-y-0.5 max-w-[65%]">
+                        <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block">Especificaciones</span>
+                        <h5 class="font-bold text-sm text-brand_text tracking-tight uppercase flex items-center truncate">
+                            <i class="fa-solid fa-car text-xs mr-2 text-brand_gold shrink-0"></i>
+                            <span class="truncate">${group.car}</span>
+                        </h5>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-[8px] uppercase tracking-[0.2em] text-brand_muted/60 font-bold block mb-1">Placas</span>
+                        <span class="font-mono text-xs font-black tracking-wider text-brand_text bg-white/5 border border-white/10 rounded px-2.5 py-1 uppercase shadow-inner">
+                            ${group.plate}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/[0.03]">
+                    <span class="text-[8px] uppercase tracking-[0.2em] text-brand_gold font-black block mb-3.5"><i class="fa-solid fa-folder-open mr-1"></i> Expediente Histórico (${group.servicesList.length})</span>
+                    <div class="space-y-4">
+                        ${visitsHTML}
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+        // CONTROLADOR DE BÚSQUEDA MULTIPARAMÉTRICA (EXISTENTE)
         window.filterHistory = function() {
             const queryText = document.getElementById('historySearchInput').value.toLowerCase().trim();
-            if(!queryText) {
+            if (!queryText) {
                 renderHistoryBookings(historicalBookings);
                 return;
             }
@@ -563,6 +1438,37 @@
                        (book.plate || '').toLowerCase().includes(queryText);
             });
             renderHistoryBookings(filtered);
+        };
+
+        // ==========================================
+        // LIVE CHAT (EXISTENTE)
+        // ==========================================
+        window.toggleChatWindow = function() {
+            const chatWin = document.getElementById('chatFloatingWindow');
+            chatWin.classList.toggle('hidden');
+            if (!chatWin.classList.contains('hidden') && selectedClientId && allChatsCache[selectedClientId]) {
+                readMessagesCount[selectedClientId] = allChatsCache[selectedClientId].length;
+                localStorage.setItem('pro_detailing_read_counts', JSON.stringify(readMessagesCount));
+                renderChatSessions();
+                updateGlobalNotificationBadge();
+            }
+        };
+
+        window.selectChatSession = function(id) {
+            selectedClientId = id;
+            if (allChatsCache[id]) {
+                readMessagesCount[id] = allChatsCache[id].length;
+                localStorage.setItem('pro_detailing_read_counts', JSON.stringify(readMessagesCount));
+            }
+            if (id.includes('-')) {
+                const parts = id.split('-');
+                document.getElementById('activeChatHeader').innerText = `${parts[0]} (ID: ${parts[1]})`;
+            } else {
+                document.getElementById('activeChatHeader').innerText = id;
+            }
+            renderChatMessages();
+            renderChatSessions();
+            updateGlobalNotificationBadge();
         };
 
         const chatsRef = ref(rtdb, 'pro_detailing_chats');
@@ -681,7 +1587,136 @@
         }
 
         document.getElementById('sendAdminChatBtn').onclick = sendAdminMessage;
-        document.getElementById('adminChatInput').onkeypress = (e) => { if(e.key === 'Enter') sendAdminMessage(); };
+        document.getElementById('adminChatInput').onkeypress = (e) => { if (e.key === 'Enter') sendAdminMessage(); };
+
+
+
+        // ==========================================
+        // TOASTS Y MODAL DE CONFIRMACIÓN
+        // ==========================================
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const styles = {
+                success: {
+                    border: 'border-brand_green/40',
+                    icon: 'fa-circle-check text-brand_green'
+                },
+                error: {
+                    border: 'border-brand_red/40',
+                    icon: 'fa-circle-exclamation text-brand_red'
+                },
+                info: {
+                    border: 'border-brand_gold/40',
+                    icon: 'fa-circle-info text-brand_gold'
+                }
+            };
+
+            const cfg = styles[type] || styles.info;
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto bg-brand_surface_alt/95 backdrop-blur-md border ${cfg.border} text-white rounded-2xl px-4 py-3.5 shadow-[0_12px_30px_rgba(0,0,0,0.65)] flex items-center gap-3 text-xs font-semibold transition-all duration-300 opacity-0 translate-y-2`;
+            toast.innerHTML = `
+                <i class="fa-solid ${cfg.icon} text-sm shrink-0"></i>
+                <span class="flex-1 leading-snug">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        };
+
+        window.openConfirmModal = function({
+            title = 'Confirmar Acción',
+            message = '¿Seguro que deseas eliminar este registro?',
+            confirmText = 'Confirmar',
+            iconClass = 'fa-triangle-exclamation'
+        } = {}) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('confirmModal');
+                const titleEl = document.getElementById('confirmModalTitle');
+                const msgEl = document.getElementById('confirmModalMessage');
+                const iconEl = document.getElementById('confirmModalIcon');
+                const acceptBtn = document.getElementById('confirmAcceptBtn');
+                const cancelBtn = document.getElementById('confirmCancelBtn');
+
+                if (!modal || !acceptBtn || !cancelBtn) {
+                    resolve(false);
+                    return;
+                }
+
+                titleEl.textContent = title;
+                msgEl.textContent = message;
+                acceptBtn.textContent = confirmText;
+                iconEl.className = `fa-solid ${iconClass}`;
+
+                const cleanup = (result) => {
+                    modal.classList.add('hidden');
+                    acceptBtn.removeEventListener('click', onAccept);
+                    cancelBtn.removeEventListener('click', onCancel);
+                    resolve(result);
+                };
+
+                const onAccept = () => cleanup(true);
+                const onCancel = () => cleanup(false);
+
+                acceptBtn.addEventListener('click', onAccept);
+                cancelBtn.addEventListener('click', onCancel);
+
+                modal.classList.remove('hidden');
+            });
+        };
+
+
+        window.deleteHistoryRecord = async function(id) {
+    if (!id) return;
+    const ok = await openConfirmModal({
+        title: 'Eliminar del Historial',
+        message: '¿Seguro que deseas eliminar este registro finalizado de forma permanente?',
+        confirmText: 'Eliminar'
+    });
+    if (!ok) return;
+
+    try {
+        await deleteDoc(doc(db, "bookings", id));
+        showToast("Registro eliminado del historial.", "success");
+    } catch (error) {
+        console.error("Error al eliminar historial: ", error);
+        showToast("No se pudo eliminar el registro.", "error");
+    }
+};
+
+window.deleteHistoryGroup = async function(encodedIds) {
+    let ids = [];
+    try {
+        ids = JSON.parse(decodeURIComponent(encodedIds));
+    } catch {
+        return;
+    }
+    if (!Array.isArray(ids) || ids.length === 0) return;
+
+    const ok = await openConfirmModal({
+        title: 'Eliminar Expediente',
+        message: `¿Seguro que deseas eliminar ${ids.length} registro(s) de este vehículo en el historial?`,
+        confirmText: 'Eliminar Todo'
+    });
+    if (!ok) return;
+
+    try {
+        await Promise.all(ids.map(id => deleteDoc(doc(db, "bookings", id))));
+        showToast("Expediente eliminado del historial.", "success");
+    } catch (error) {
+        console.error("Error al eliminar expediente: ", error);
+        showToast("No se pudieron eliminar todos los registros.", "error");
+    }
+};
+
     </script>
 </body>
 </html>
