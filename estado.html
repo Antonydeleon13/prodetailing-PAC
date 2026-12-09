@@ -25,28 +25,37 @@
     </script>
     <style>
         .elite-bg-mesh {
-            background-image: 
-                linear-gradient(rgba(28, 28, 30, 0.2) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(28, 28, 30, 0.2) 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-color: #050507;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.07), transparent 55%),
+                linear-gradient(rgba(28, 28, 30, 0.22) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(28, 28, 30, 0.22) 1px, transparent 1px);
+            background-size: 100% 100%, 22px 22px, 22px 22px;
+        }
+        .gold-btn-gradient {
+            background: linear-gradient(135deg, #e2be4b 0%, #D4AF37 52%, #b08b28 100%);
+        }
+        .gold-btn-gradient:hover {
+            background: linear-gradient(135deg, #f1d26b 0%, #dfc053 55%, #c59d32 100%);
         }
         .elite-gold-glow {
-            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .elite-gold-glow:hover {
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28);
+            transform: translateY(-1px);
         }
     </style>
 </head>
 <body class="bg-pd_black text-pd_white font-sans antialiased relative overflow-x-hidden elite-bg-mesh min-h-screen flex flex-col justify-between">
 
-    <header class="w-full bg-pd_black/95 border-b border-white/5 backdrop-blur-md sticky top-0 z-50 py-6">
+    <header class="w-full bg-gradient-to-b from-black/95 via-black/90 to-black/80 border-b border-white/[0.06] backdrop-blur-md sticky top-0 z-50 py-6">
         <div class="max-w-5xl mx-auto px-6 relative flex flex-col md:flex-row items-center justify-between gap-4">
             
             <div class="hidden md:block w-32"></div>
 
             <div class="flex flex-col items-center text-center">
-                <img src="logo.png" alt="Pro Detailing Logo" class="w-24 h-24 object-contain mb-2 drop-shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <img src="logo.png" alt="Pro Detailing Logo" class="w-24 h-24 object-contain mb-2 drop-shadow-[0_0_18px_rgba(212,175,55,0.25)]">
                 <span class="text-[10px] block text-gray-400 font-bold tracking-[0.25em] uppercase">Consulta de Estado</span>
             </div>
 
@@ -59,16 +68,16 @@
     </header>
 
     <main class="flex-1 flex items-center justify-center px-4 py-12 md:py-20">
-        <div class="w-full max-w-2xl bg-pd_gray p-8 md:p-12 rounded-3xl border border-white/5 shadow-2xl backdrop-blur-md relative">
+        <div class="w-full max-w-2xl bg-gradient-to-b from-[#1a1a1f]/95 via-[#131317]/95 to-[#0b0b0e]/95 p-8 md:p-12 rounded-3xl border border-white/[0.08] shadow-2xl backdrop-blur-md relative">
             
             <div id="searchView">
                 <div class="text-center mb-10">
-                    <div class="w-14 h-14 bg-pd_black rounded-full border border-pd_gold/30 flex items-center justify-center mx-auto mb-4">
+                    <div class="w-14 h-14 bg-gradient-to-b from-[#1b1912] to-[#08080a] rounded-full border border-pd_gold/30 flex items-center justify-center mx-auto mb-4 shadow-lg">
                         <i class="fa-solid fa-magnifying-glass text-pd_gold text-lg"></i>
                     </div>
                     <span class="text-pd_gold uppercase tracking-widest text-[10px] font-bold block mb-1">Rastreo de Vehículo</span>
                     <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight uppercase text-white">Estado de su Servicio</h1>
-                    <div class="w-12 h-[2px] bg-pd_gold mx-auto mt-4"></div>
+                    <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-pd_gold to-transparent mx-auto mt-4"></div>
                     <p class="text-xs text-gray-400 mt-4 max-w-sm mx-auto font-light">
                         Ingrese sus credenciales registradas para visualizar el estatus actual de su vehículo en nuestro taller.
                     </p>
@@ -78,32 +87,32 @@
                     <div class="grid md:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Correo Electrónico</label>
-                            <input type="email" id="searchEmail" required placeholder="Ej. carlos@correo.com" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
+                            <input type="email" id="searchEmail" required placeholder="Ej. carlos@correo.com" class="w-full bg-gradient-to-b from-[#08080a] to-[#0d0d10] border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition">
                         </div>
                         <div>
                             <label class="block text-[11px] uppercase tracking-wider text-gray-400 mb-2 font-semibold">Placas / Matrícula</label>
-                            <input type="text" id="searchPlate" required placeholder="Ej. P-123ABC" class="w-full bg-pd_black border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition uppercase">
+                            <input type="text" id="searchPlate" required placeholder="Ej. P-123ABC" class="w-full bg-gradient-to-b from-[#08080a] to-[#0d0d10] border border-white/10 rounded-lg px-4 py-3 text-sm text-pd_white focus:outline-none focus:border-pd_gold transition uppercase">
                         </div>
                     </div>
 
                     <div class="pt-4">
-                        <button type="submit" class="w-full bg-pd_gold hover:bg-pd_gold_hover text-black uppercase font-bold tracking-widest py-4 rounded-lg transition duration-300 shadow-xl text-xs elite-gold-glow">
+                        <button type="submit" class="w-full gold-btn-gradient text-black uppercase font-bold tracking-widest py-4 rounded-lg transition duration-300 shadow-xl text-xs elite-gold-glow">
                             Consultar Estatus
                         </button>
                     </div>
                 </form>
                 
-                <div id="errorMessage" class="hidden text-center text-red-500 text-xs mt-4 font-semibold tracking-wider uppercase">
-                    ❌ No se encontró ningún servicio activo o finalizado con esos datos.
+                <div id="errorMessage" class="hidden text-center text-red-400 text-xs mt-4 font-semibold tracking-wider uppercase">
+                    No se encontró ningún servicio activo o finalizado con esos datos.
                 </div>
             </div>
 
             <div id="statusResultView" class="hidden space-y-8 animate-fade-in">
-                <button onclick="showSearchView()" class="text-xs uppercase tracking-widest text-gray-400 hover:text-pd_gold transition flex items-center gap-2 mb-6">
+                <button type="button" onclick="showSearchView()" class="text-xs uppercase tracking-widest text-gray-400 hover:text-pd_gold transition flex items-center gap-2 mb-6">
                     <i class="fa-solid fa-chevron-left text-[10px]"></i> Consultar otra placa
                 </button>
 
-                <div class="bg-pd_black/50 border border-white/5 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="bg-gradient-to-br from-[#171612]/90 via-[#0e0e11]/95 to-[#09090b] border border-white/[0.07] rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
                         <span id="resClientId" class="text-[9px] uppercase tracking-widest text-pd_gold font-black bg-pd_gold/10 px-2 py-0.5 rounded">ID</span>
                         <h2 id="resCarName" class="text-xl font-bold uppercase tracking-tight text-white mt-2">Porsche 911 GT3</h2>
@@ -115,7 +124,7 @@
                     </div>
                 </div>
 
-                <div class="relative pl-8 space-y-8 before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-white/10">
+                <div class="relative pl-8 space-y-8 before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-pd_gold/40 before:via-white/15 before:to-white/5">
                     
                     <div class="relative flex flex-col items-start gap-1" id="step1">
                         <div class="absolute -left-8 w-7 h-7 rounded-full bg-pd_black border border-white/20 flex items-center justify-center" id="circle1">
@@ -143,9 +152,9 @@
 
                 </div>
 
-                <div id="deliveryBox" class="hidden bg-pd_green/5 border border-pd_green/20 rounded-2xl p-6 text-center space-y-2">
-                    <i class="fa-solid fa-circle-check text-pd_green text-2xl animate-bounce"></i>
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-white">¡Vehículo Entregado con Éxito!</h3>
+                <div id="deliveryBox" class="hidden bg-gradient-to-b from-pd_green/10 to-pd_black/60 border border-pd_green/25 rounded-2xl p-6 text-center space-y-2">
+                    <i class="fa-solid fa-circle-check text-pd_green text-2xl"></i>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-white">Vehículo Entregado con Éxito</h3>
                     <p class="text-xs text-gray-400">Su servicio finalizó y el auto se retiró de nuestras instalaciones el:</p>
                     <div class="text-pd_green font-mono text-sm font-bold" id="deliveryTimeLabel">---</div>
                 </div>
@@ -155,19 +164,18 @@
         </div>
     </main>
 
-   <footer class="w-full bg-pd_black py-8 border-t border-white/5 text-center text-[11px] text-gray-600">
-    <p>
-        &copy; 2026 Pro Detailing Guatemala. Todos los derechos reservados. 
-        <span class="block sm:inline sm:ml-2 text-gray-500/80 tracking-wide">
-            Empowered by <span class="text-pd_gold/80 font-semibold font-mono hover:text-pd_gold transition duration-300">Antony de León</span>
-        </span>
-    </p>
-</footer>
+    <footer class="w-full bg-gradient-to-b from-[#070709] to-[#000000] py-8 border-t border-white/[0.06] text-center text-[11px] text-gray-600">
+        <p>
+            © 2026 Pro Detailing Guatemala. Todos los derechos reservados. 
+            <span class="block sm:inline sm:ml-2 text-gray-500/80 tracking-wide">
+                Empowered by <span class="text-pd_gold/80 font-semibold font-mono hover:text-pd_gold transition duration-300">Antony de León</span>
+            </span>
+        </p>
+    </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
-        // IMPORTANTE: Añadimos onSnapshot para la sincronización activa en tiempo real
-        import { getFirestore, collection, onSnapshot, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+        import { getFirestore, collection, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCOasyIyNAIqK0Ho7abAFmfNk5C8ItxRQ0",
@@ -181,11 +189,9 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Variable global para poder apagar la escucha activa cuando el usuario decida regresar y buscar otra placa
         let unsubscribeTracking = null;
 
         window.showSearchView = function() {
-            // Apagar listener activo para ahorrar memoria y cuotas de Firebase
             if (unsubscribeTracking) {
                 unsubscribeTracking();
                 unsubscribeTracking = null;
@@ -196,9 +202,14 @@
             document.getElementById('trackingForm').reset();
         };
 
-        async function handleTracking(e) {
+        function handleTracking(e) {
             e.preventDefault();
-            
+
+            if (unsubscribeTracking) {
+                unsubscribeTracking();
+                unsubscribeTracking = null;
+            }
+
             const email = document.getElementById('searchEmail').value.trim().toLowerCase();
             const plate = document.getElementById('searchPlate').value.trim().toUpperCase();
             const errMsg = document.getElementById('errorMessage');
@@ -207,14 +218,11 @@
 
             try {
                 const qBookings = query(
-                    collection(db, "bookings"), 
+                    collection(db, "bookings"),
                     where("email", "==", email),
-                    where("plate", "==", plate),
-                    orderBy("timestamp", "desc"),
-                    limit(1)
+                    where("plate", "==", plate)
                 );
-                
-                // CAMBIO CLAVE: Cambiamos getDocs por onSnapshot para actualizar el flujo automáticamente
+
                 unsubscribeTracking = onSnapshot(qBookings, (querySnap) => {
                     if (querySnap.empty) {
                         errMsg.classList.remove('hidden');
@@ -223,8 +231,13 @@
                         return;
                     }
 
-                    const booking = querySnap.docs[0].data();
-                    showStatusResult(booking);
+                    const matches = [];
+                    querySnap.forEach((docSnap) => {
+                        matches.push(docSnap.data());
+                    });
+
+                    matches.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                    showStatusResult(matches[0]);
                 }, (error) => {
                     console.error("Error en el canal de escucha en tiempo real: ", error);
                     errMsg.classList.remove('hidden');
@@ -242,13 +255,13 @@
             resultView.classList.remove('hidden');
 
             document.getElementById('resClientId').innerText = booking.clientId || "NUEVO";
-            document.getElementById('resCarName').innerText = booking.car;
-            document.getElementById('resServiceName').innerText = booking.service;
-            document.getElementById('resPlate').innerText = booking.plate;
+            document.getElementById('resCarName').innerText = booking.car || "Vehículo";
+            document.getElementById('resServiceName').innerText = booking.service || "Servicio";
+            document.getElementById('resPlate').innerText = booking.plate || "S/P";
 
             resetTimeline();
 
-            const status = booking.status; // 'Pendiente' | 'Confirmado' | 'Ingresado' | 'Entregado' | 'Cancelado'
+            const status = booking.status;
 
             if (status === 'Pendiente') {
                 setActiveStep(1, "En Diagnóstico", "pd_gold");
@@ -270,7 +283,9 @@
                 const dBox = document.getElementById('deliveryBox');
                 const dTimeLabel = document.getElementById('deliveryTimeLabel');
                 dBox.classList.remove('hidden');
-                dTimeLabel.innerText = `${booking.deliveryDate} a las ${booking.deliveryTime}`;
+                const fecha = booking.deliveryDate || "";
+                const hora = booking.deliveryTime || "";
+                dTimeLabel.innerText = [fecha, hora].filter(Boolean).join(" a las ") || "Registro completado";
             } 
             else if (status === 'Cancelado') {
                 setErrorStep(1, "Cita Declinada");
